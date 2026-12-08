@@ -1,0 +1,1393 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>±AI Futures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&family=Barlow+Condensed:wght@800&family=Figtree:ital,wght@0,400..800;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+<style>
+/* Layout: slim sticky nav, left-aligned poster hero with a sourced stat strip, then stacked sections (manifesto, wins, toolkit, forum) on one 1160px column. */
+:root{
+  --bg:#FFF4E2; --surface:#FFF4E2; --ink:#1D1B3A; --ink-soft:#2B4DE0; --rule:#1D1B3A; --hi:#FFD12E; --hi-ink:#1D1B3A; --civic:#2B4DE0; --btn:#2B4DE0; --btn-ink:#FFF4E2; --fight:#FF5A36;
+  --display:'Unbounded','Arial Black',sans-serif;
+  --body:'Figtree','Avenir Next','Avenir','Helvetica Neue',Arial,sans-serif;
+  --mono:'Figtree','Avenir Next','Avenir','Helvetica Neue',Arial,sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body)}
+a{color:var(--civic)}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+:focus-visible{outline:3px solid var(--civic);outline-offset:2px}
+.muted{color:var(--text-soft)}
+.mono{font-family:var(--mono)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px}
+.brand{font:900 1.3rem/1 var(--display);font-stretch:70%;text-transform:uppercase;letter-spacing:.02em;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand b{background:var(--hi);color:var(--hi-ink);padding:0 .28em;margin-right:.3em}
+.links{display:flex;gap:2px;overflow-x:auto;min-width:0}
+.links a{font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none;padding:10px 10px;white-space:nowrap}
+.links a:hover{background:var(--hi);color:var(--hi-ink)}
+
+/* hero */
+.hero{padding-block:48px 36px}
+h1{font:900 clamp(2.9rem,9.5vw,6.4rem)/.9 var(--display);font-stretch:66%;text-transform:uppercase;margin:0 0 22px;max-width:13ch;text-wrap:balance}
+mark{background:var(--hi);color:var(--hi-ink);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.subtitle{font:600 clamp(1.15rem,2.6vw,1.65rem)/1.25 var(--body);max-width:46ch;margin:0 0 20px;text-wrap:balance}
+.lede{max-width:62ch;font-size:1.1rem;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.btn{font:600 .95rem var(--body);background:var(--btn);color:var(--btn-ink);border:2px solid var(--btn);border-radius:2px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg);filter:none}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.small{font-size:.85rem;padding:6px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.stat{border-top:4px solid var(--ink);padding-top:12px;min-width:0}
+.stat .n{font:900 clamp(2.6rem,6vw,3.8rem)/1 var(--display);font-stretch:70%;font-variant-numeric:tabular-nums}
+.stat p{margin:6px 0 8px;font-size:.92rem;color:var(--text-soft)}
+.stat a{font:400 .75rem var(--mono)}
+.fine{font:400 .78rem/1.5 var(--mono);color:var(--text-soft);margin:20px 0 0}
+
+/* sections */
+.section{padding-block:60px;border-top:1px solid var(--rule)}
+.kicker{font:500 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);margin:0 0 8px}
+h2{font:800 clamp(2.1rem,5.5vw,3.4rem)/.95 var(--display);font-stretch:70%;text-transform:uppercase;margin:0 0 12px;text-wrap:balance}
+.sec-intro{max-width:64ch;margin:0 0 28px;color:var(--text-soft)}
+h3{margin:0}
+
+/* manifesto */
+.manifesto{max-width:68ch}
+.manifesto p{margin:0 0 16px;font-size:1.1rem}
+.manifesto .pending{border:2px dashed var(--ink-soft);padding:22px;background:var(--surface)}
+.manifesto .pending p{margin:0;color:var(--text-soft)}
+
+/* people */
+.section.first{border-top:0}
+.links a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ph{display:grid;place-items:center;font:900 3.2rem/1 var(--display);font-stretch:70%;color:var(--hi-ink);background:var(--hi);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.person{background:var(--surface);border:1px solid var(--rule);border-radius:2px;display:flex;flex-direction:column;min-width:0}
+.person .ph{height:150px;border-bottom:1px solid var(--rule)}
+.person .pb{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.person h3,.phead h3,.empty h3{font:800 1.5rem/1 var(--display);font-stretch:74%;text-transform:uppercase}
+.person p{margin:0;font-size:.95rem}
+.role{font:500 .8rem var(--mono);color:var(--text-soft)}
+.empty{border:2px dashed var(--ink-soft);padding:24px;background:var(--surface);max-width:720px;display:grid;gap:10px}
+.empty p{margin:0}
+.pdetail{max-width:780px}
+.phead{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:20px 0 24px}
+.ph.big{width:120px;height:120px;font-size:2.6rem;border:1px solid var(--rule)}
+.pblock{margin:0 0 24px}
+.pblock h4{font:700 1.05rem var(--body);margin:0 0 6px}
+.ptext{white-space:pre-wrap;margin:0;max-width:68ch}
+.qa{margin:0;display:grid;gap:18px;max-width:68ch}
+.qa dt{font-weight:700}
+.qa dd{margin:4px 0 0;white-space:pre-wrap}
+.plinks{margin:0;padding-left:1.1rem;display:grid;gap:4px}
+
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{font:500 .8rem var(--body);color:var(--text);background:transparent;border:1px solid var(--ink-soft);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip svg{flex:none}
+.count{font:400 .78rem var(--mono);color:var(--text-soft);margin:0 0 16px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.date{font:400 .75rem var(--mono);color:var(--text-soft)}
+.card h3{font:800 1.45rem/1 var(--display);font-stretch:74%;text-transform:uppercase;letter-spacing:.005em}
+.card .sub{font:500 .8rem var(--mono);color:var(--text-soft);margin-top:-4px}
+.card p{margin:0;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:400 .72rem var(--mono);border:1px solid var(--rule);padding:2px 7px;border-radius:2px;color:var(--text-soft)}
+.srcs{font-size:.82rem;margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.srcs span{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--text-soft)}
+.linkbtn{background:none;border:0;padding:0;font:600 .85rem var(--body);color:var(--civic);cursor:pointer;text-align:left;text-decoration:underline}
+
+/* patterns */
+.patterns{margin-top:44px}
+.patterns h3{font:800 1.7rem/1 var(--display);font-stretch:72%;text-transform:uppercase;margin-bottom:16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px}
+.pgrid h4{margin:0 0 4px;font:700 1rem var(--body)}
+.pgrid p{margin:0;font-size:.93rem;color:var(--text-soft)}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--rule);padding:18px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.panel h3{font:800 1.5rem/1 var(--display);font-stretch:74%;text-transform:uppercase}
+.panel p{margin:0;font-size:.93rem}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.panel li{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.panel .n{margin-left:auto;font:500 .85rem var(--mono);font-variant-numeric:tabular-nums}
+.note{border-top:1px solid var(--rule);padding-top:12px;font-size:.82rem;color:var(--text-soft)}
+.note p{font-size:.82rem}
+
+/* forms */
+label{display:block;font:600 .85rem var(--body);margin:0 0 4px}
+input[type=text],input[type=url],select,textarea{width:100%;font:400 .95rem var(--body);color:var(--text);background:var(--bg);border:1px solid var(--ink-soft);border-radius:2px;padding:9px 11px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+.field{margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.help{font:400 .75rem var(--mono);color:var(--text-soft);margin-top:4px}
+.err{color:var(--fight);font-size:.88rem;margin:8px 0 0}
+
+/* toolkit */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 40px}
+.tgrid h3{font:800 1.5rem/1 var(--display);font-stretch:72%;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rl li{min-width:0}
+.rl a{font-weight:600}
+.rl .by{font:400 .72rem var(--mono);color:var(--text-soft);display:block;margin-top:2px}
+.rl p{margin:2px 0 0;font-size:.9rem;color:var(--text-soft)}
+.checklist{margin-top:44px;background:var(--surface);border:1px solid var(--rule);padding:22px}
+.checklist h3{font:800 1.6rem/1 var(--display);font-stretch:72%;text-transform:uppercase;margin-bottom:12px}
+.checklist ul{margin:0;padding-left:1.1rem;display:grid;gap:6px;max-width:80ch}
+
+/* forum */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media (max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fapp{background:var(--surface);border:1px solid var(--rule);padding:18px;min-height:240px}
+.ftop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ftop h3{font:800 1.5rem/1 var(--display);font-stretch:74%;text-transform:uppercase}
+.threads{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.trow{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:12px 4px;cursor:pointer;color:var(--text);font:inherit}
+.trow:hover{background:var(--bg)}
+.trow .tt{font-weight:600;display:block;overflow-wrap:anywhere}
+.trow .meta,.meta{font:400 .75rem var(--mono);color:var(--text-soft);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.reply{border-top:1px solid var(--rule);padding:12px 0}
+.reply .body{margin:6px 0 0}
+.aside{display:grid;gap:16px}
+.aside .panel h3{font-size:1.3rem}
+.starters{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.starters .chip{text-align:left;border-radius:2px;line-height:1.3}
+.sr{position:absolute;left:-9999px}
+footer{padding-block:36px 56px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 8px;font-size:.85rem;color:var(--text-soft);max-width:80ch}
+@media (max-width:560px){.stats{grid-template-columns:minmax(0,1fr)}.hero{padding-block:32px 24px}}
+
+/* editorial serif: roman headings with a matching italic */
+h1,h2,.brand,.stat .n,.card h3,.panel h3,.ftop h3,.tgrid h3,.checklist h3,.patterns h3,.person h3,.phead h3,.empty h3,.ph{font-family:var(--display);font-stretch:normal;text-transform:none;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(2.8rem,8.4vw,5.8rem);line-height:.98;max-width:14ch;letter-spacing:-.035em}
+h1 em{font-style:italic;font-weight:400}
+h2{font-size:clamp(2.2rem,5.2vw,3.4rem);line-height:1.02}
+.brand{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;line-height:1}
+.brand b{font-weight:600}
+.subtitle{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.2;max-width:34ch;letter-spacing:-.01em}
+.stat .n{font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.card h3{font-size:1.55rem;line-height:1.08}
+.panel h3,.ftop h3,.tgrid h3,.person h3,.phead h3,.empty h3{font-size:1.5rem;line-height:1.1}
+.checklist h3{font-size:1.55rem;line-height:1.1}
+.patterns h3{font-size:1.8rem;line-height:1.1}
+.aside .panel h3{font-size:1.35rem}
+.ph{font-size:3rem}
+.ph.big{font-size:2.6rem}
+
+
+/* white page, palette as accents */
+.links a{font:500 1.05rem var(--display);letter-spacing:-.005em;text-transform:none}
+.kicker{font:italic 400 1.25rem/1.3 var(--display);letter-spacing:-.005em;text-transform:none;color:var(--text-soft)}
+.section h2,.card h3{color:#FF5A36}
+.stat .n{color:#2B4DE0}
+.btn.ghost{color:#FF5A36;border-color:#FF5A36}
+.btn.ghost:hover{background:#FF5A36;color:#FFF4E2}
+.nav{border-bottom:3px solid var(--hi)}
+.hero{border-bottom:1px solid var(--rule)}
+.stat:nth-child(1){border-top-color:#2B4DE0}
+.stat:nth-child(2){border-top-color:#FFD12E}
+.stat:nth-child(3){border-top-color:#FF9BC8}
+.section h2{border-left:8px solid var(--hi);padding-left:14px}
+#toolkit h2{border-left-color:#2B4DE0}
+#forum h2{border-left-color:#FF9BC8}
+.card{border-top:5px solid #2B4DE0}
+.card:nth-child(4n+2){border-top-color:#FFD12E}
+.card:nth-child(4n+3){border-top-color:#FF9BC8}
+.card:nth-child(4n+4){border-top-color:#88EEFF}
+.tone-hero.panel,.tone-aqua.panel{border-color:var(--rule)}
+/* palette bands: peach opening, aqua manifesto, brick footer */
+.tone-hero,.tone-aqua,.tone-foot{background:var(--bg);color:var(--text)}
+.tone-hero{--bg:#FF9BC8; --surface:#FF9BC8; --ink:#1D1B3A; --ink-soft:#1D1B3A; --rule:#1D1B3A; --hi:#FFD12E; --hi-ink:#1D1B3A; --civic:#2B4DE0; --btn:#2B4DE0; --btn-ink:#FFF4E2;}
+.tone-aqua{--bg:#88EEFF; --surface:#88EEFF; --ink:#1D1B3A; --ink-soft:#1D1B3A; --rule:#88EEFF; --hi:#FFD12E; --hi-ink:#1D1B3A; --civic:#2B4DE0; --btn:#2B4DE0; --btn-ink:#FFF4E2;}
+.tone-foot{--bg:#FF5A36; --surface:#1D1B3A; --ink:#FFF4E2; --ink-soft:#FFF4E2; --rule:#2B4DE0; --civic:#FF9BC8;}
+
+/* CUP-inspired: bold grotesk, yellow framed nav, shape stats; earthy tones */
+:root{--yellow:#FFD12E;--terra:#FF5A36;--sage:#14A88A}
+h1,h2,h3,.brand,.stat .n,.card h3,.panel h3,.ftop h3,.tgrid h3,.checklist h3,.patterns h3,.person h3,.phead h3,.empty h3,.ph{font-family:var(--display);font-style:normal;font-stretch:normal;text-transform:none;font-weight:700;letter-spacing:-.02em}
+h1{font-weight:700;letter-spacing:-.035em;line-height:1;max-width:15ch}
+h1 em{font-style:normal;font-weight:700;color:inherit}
+h1 mark{background:none;color:inherit;padding:0}
+.subtitle,.kicker,.lede{font-family:var(--body);font-style:normal}
+.subtitle{font-weight:500;font-size:clamp(1.2rem,2.6vw,1.6rem);letter-spacing:-.01em}
+.kicker{font-weight:500;font-size:1.1rem;letter-spacing:0}
+.nav{background:var(--yellow);border:2px solid var(--ink);margin:10px 10px 0}
+.nav .wrap{min-height:64px}
+.links a{font:600 1.05rem var(--body);letter-spacing:0}
+.brand{font-size:1.45rem}
+.brand b{background:none;color:inherit;padding:0;margin-right:.25em}
+.links a:hover{background:var(--ink);color:var(--yellow)}
+.section h2{border-left:0;padding-left:0}
+.stats{justify-items:center;text-align:center;gap:36px 24px}
+.stat{border-top:0;padding-top:0;display:flex;flex-direction:column;align-items:center}
+.stat .n{display:grid;place-items:center;width:100%;max-width:250px;height:190px;margin:0 0 14px;font-size:clamp(2.6rem,6vw,3.6rem);font-weight:500;letter-spacing:-.03em;color:var(--text);border:1px solid var(--ink)}
+.stat:nth-child(1) .n{background:var(--terra);border-radius:50%;width:190px}
+.stat:nth-child(2) .n{background:#88EEFF;border:0;clip-path:polygon(0 0,100% 0,92% 25%,100% 50%,92% 75%,100% 100%,0 100%,8% 75%,0 50%,8% 25%)}
+.stat:nth-child(3) .n{background:var(--sage);border:0;border-radius:0;width:200px;height:200px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='32' cy='32' r='26'/%3E%3Ccircle cx='68' cy='32' r='26'/%3E%3Ccircle cx='32' cy='68' r='26'/%3E%3Ccircle cx='68' cy='68' r='26'/%3E%3Crect x='32' y='32' width='36' height='36'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='32' cy='32' r='26'/%3E%3Ccircle cx='68' cy='32' r='26'/%3E%3Ccircle cx='32' cy='68' r='26'/%3E%3Ccircle cx='68' cy='68' r='26'/%3E%3Crect x='32' y='32' width='36' height='36'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.stats{align-items:start}
+.kicker{margin-bottom:16px}
+.stat p{max-width:30ch}
+.btn{border-radius:999px;border:2px solid var(--ink);background:var(--yellow);color:var(--text);font-weight:600}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--ink)}
+.btn.ghost:hover,.btn:hover{background:var(--ink);color:var(--yellow);filter:none}
+.btn[disabled]{opacity:.5}
+
+/* shapes v2: arch, hexagon, scalloped badge */
+.stat:nth-child(n) .n{-webkit-mask:none;mask:none;clip-path:none;border:0;border-radius:0}
+.stat:nth-child(1) .n{background:var(--terra);width:190px;height:210px;border-radius:95px 95px 0 0;margin-top:0;margin-bottom:14px}
+.stat:nth-child(2) .n{background:#88EEFF;width:240px;height:200px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.stat:nth-child(3) .n{background:var(--sage);width:210px;height:210px;clip-path:polygon(50.0% 0.0%,58.9% 11.0%,71.7% 5.0%,74.9% 18.7%,89.1% 18.8%,86.0% 32.6%,98.7% 38.9%,90.0% 50.0%,98.7% 61.1%,86.0% 67.4%,89.1% 81.2%,74.9% 81.3%,71.7% 95.0%,58.9% 89.0%,50.0% 100.0%,41.1% 89.0%,28.3% 95.0%,25.1% 81.3%,10.9% 81.2%,14.0% 67.4%,1.3% 61.1%,10.0% 50.0%,1.3% 38.9%,14.0% 32.6%,10.9% 18.8%,25.1% 18.7%,28.3% 5.0%,41.1% 11.0%);margin-top:0;margin-bottom:14px}
+
+/* guide */
+.g-sub{font:700 clamp(1.6rem,3.2vw,2.1rem)/1.1 var(--display);letter-spacing:-.02em;color:#FF5A36;margin:56px 0 10px;padding-left:14px;border-left:8px solid var(--hi)}
+.g-lede{max-width:70ch;margin:0 0 20px;color:var(--text-soft)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin:24px 0 0;padding:0;list-style:none}
+.fstep{position:relative;min-width:0;background:var(--surface);border:1px solid var(--rule);border-top:5px solid #2B4DE0;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fstep:nth-child(3n+2){border-top-color:#FFD12E}
+.fstep:nth-child(3n){border-top-color:#FF9BC8}
+.fstep svg{width:100%;height:auto;display:block}
+.fhead{display:flex;align-items:center;gap:10px}
+.fnum{flex:none;width:40px;height:40px;border-radius:50%;background:#2B4DE0;color:#FFF4E2;display:grid;place-items:center;font:700 .95rem var(--body)}
+.fstep h4{margin:0;font:700 1.3rem/1.1 var(--display);letter-spacing:-.02em;color:#FF5A36}
+.fstep p{margin:0;font-size:.95rem}
+.fstep .cap{font-size:.82rem;font-style:italic;color:var(--text-soft)}
+.fstep::after{content:"";position:absolute;left:50%;bottom:-31px;height:31px;border-left:3px dotted #2B4DE0;transform:translateX(-1.5px)}
+.fstep::before{content:"";position:absolute;left:50%;bottom:-40px;border-top:9px solid #2B4DE0;border-left:6px solid transparent;border-right:6px solid transparent;transform:translateX(-6px)}
+.fstep:last-child::after,.fstep:last-child::before{display:none}
+@media (min-width:901px){
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fstep::after{left:auto;bottom:auto;top:50%;right:-31px;height:0;width:31px;border-left:0;border-top:3px dotted #2B4DE0;transform:translateY(-1.5px)}
+  .fstep::before{left:auto;bottom:auto;top:50%;right:-40px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #2B4DE0;border-right:0;transform:translateY(-6px)}
+  .fstep:nth-child(3n)::after,.fstep:nth-child(3n)::before{display:none}
+}
+.loopback{margin-top:28px;display:flex;gap:14px;align-items:center;background:#88EEFF;border:1px solid var(--rule);padding:14px 18px}
+.loopback span{font-size:1.8rem;line-height:1;color:#2B4DE0}
+.loopback p{margin:0;font-size:.95rem}
+
+.phases{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin:24px 0 0;padding:0;list-style:none}
+.phase{min-width:0;display:flex;flex-direction:column}
+.g-sub+.pgrid{margin-top:16px}
+.chevwrap{position:relative;margin-bottom:34px}
+.chev{height:72px;background:#1D1B3A;color:#FFF4E2;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;font:700 1.05rem/1.1 var(--display);letter-spacing:-.01em}
+.mo{position:absolute;left:16px;bottom:-19px;width:48px;height:48px;border-radius:50%;background:#FFD12E;color:#1D1B3A;border:3px solid var(--bg);display:grid;place-items:center;font:700 .78rem var(--body);letter-spacing:-.02em}
+.phase p{margin:0 0 10px;font-size:.92rem;padding-right:12px}
+.phase .who{border-top:2px solid var(--ink);padding-top:8px;margin-top:auto}
+@media (min-width:901px){
+  .phases{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+  .chev{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);padding:0 28px 0 32px}
+  .phase:first-child .chev{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%);padding:0 28px 0 16px}
+  .phase+.phase .chevwrap{margin-left:-16px}
+  .phase+.phase .mo{left:30px}
+}
+
+.lp{margin-top:20px}
+.lp-head{display:none}
+.lp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 28px;padding:18px 8px;border-top:2px solid var(--ink)}
+.lp-row h4{margin:0 0 4px;font:700 1.1rem/1.25 var(--body)}
+.lp-row .what p{margin:0;font-size:.93rem;color:var(--text-soft)}
+.lp-row .how p{margin:10px 0 0;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.sc{background:#1D1B3A;color:#FFF4E2;font:700 .85rem/1.2 var(--body);padding:7px 12px;border-radius:999px}
+.arr{color:#2B4DE0;font-weight:700}
+@media (min-width:901px){
+  .lp-head{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;background:#88EEFF;font:700 1.15rem var(--display);letter-spacing:-.01em}
+  .lp-head span{padding:12px 8px}
+  .lp-row{grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+}
+
+.twocol{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:8px}
+@media (min-width:901px){.twocol{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px}}
+.big{border-top:4px solid var(--ink);padding-top:10px;margin-bottom:18px}
+.big .n{font:700 clamp(2.4rem,5vw,3.2rem)/1 var(--display);letter-spacing:-.03em;color:#2B4DE0}
+.big p{margin:6px 0 0;font-size:.92rem;color:var(--text-soft)}
+.jobs{display:flex;flex-direction:column;gap:20px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.88rem;font-weight:600}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}
+.sw-c,.bar.c{background:#2B4DE0;color:#FFF4E2}
+.sw-p,.bar.p{background:#FFD12E;color:#1D1B3A}
+.jb .lab{font-weight:700;font-size:.95rem;margin-bottom:6px}
+.bar{min-width:92px;height:32px;display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.ask{margin-top:auto;border-top:2px solid var(--ink);padding-top:8px;font-weight:700;font-size:.9rem}
+
+.srcbox{margin-top:48px;background:var(--surface);border:1px solid var(--rule);padding:6px 22px 18px}
+.srcbox summary{cursor:pointer;font:700 1.25rem var(--display);padding:14px 0;color:#FF5A36}
+.srcbox p{max-width:80ch;font-size:.92rem}
+.biblio{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:.84rem;color:var(--text-soft);max-width:110ch}
+.biblio li{padding-left:1.4rem;text-indent:-1.4rem}
+.biblio a{overflow-wrap:anywhere}
+
+.guidebox{margin-top:64px;padding-top:40px;border-top:4px solid var(--ink)}
+.g-main{font:700 clamp(2rem,4.6vw,3rem)/1.05 var(--display);letter-spacing:-.025em;color:#FF5A36;margin:0 0 12px}
+.guidebox .g-sub:first-of-type{margin-top:40px}
+
+.sheet-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.sheet-pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.sheet-pages a{display:block;border:2px solid var(--ink);background:#FFF4E2;line-height:0}
+.sheet-pages img{width:100%;height:auto;display:block}
+
+.mfgrid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.mf{background:var(--surface);border:2px solid var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mfi{width:54px;height:54px;background:var(--c);clip-path:var(--shape);flex:none;margin-bottom:6px}
+.mf h3{font:700 1.4rem/1.1 var(--display);letter-spacing:-.02em;color:#FF5A36;margin:0}
+.mf p{margin:0;font-size:1rem}
+.mf p.soon{color:var(--text-soft);font-style:italic}
+
+/* manifesto v2: typographic ledger, no shapes */
+.mfgrid{display:block;margin-top:28px;border-bottom:2px solid var(--ink)}
+.mf{background:none;border:0;border-top:2px solid var(--ink);padding:26px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px 48px;align-items:start;transition:background .15s}
+.mf:hover{background:var(--surface)}
+.mfi{display:none}
+.mf h3{font:700 clamp(1.7rem,3.4vw,2.6rem)/1.15 var(--display);letter-spacing:-.03em;color:var(--text);margin:0}
+.mf h3 span{background:linear-gradient(transparent 72%,var(--c) 72%,var(--c) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.mf p{font-size:1.1rem;line-height:1.5;max-width:46ch;margin:0}
+.mf p.soon{color:var(--text-soft)}
+@media (min-width:860px){.mf{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:30px 12px}}
+
+/* manifesto visuals: sticky stage that shifts as you scroll */
+.mfviz{display:block;width:100%;max-width:340px;aspect-ratio:1;background:var(--c);border:2px solid var(--ink);margin:0 0 6px}
+.mfv{width:100%;height:100%;display:block}
+.mfstage{display:none}
+.mfv .d{stroke-dasharray:1;stroke-dashoffset:0}
+.mfv .p{transform-box:fill-box;transform-origin:center}
+.anim .mfv .d{animation:mfdraw 1.3s cubic-bezier(.45,0,.2,1) both}
+.anim .mfv .p{animation:mffade .6s cubic-bezier(.3,0,.2,1) both}
+@keyframes mfdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mffade{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (min-width:900px){
+  .mfwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:56px;align-items:start}
+  .mfwrap .mf{grid-template-columns:minmax(0,1fr);min-height:44vh;align-content:center;opacity:.32;transition:opacity .45s,background .15s}
+  .mfwrap .mf.on{opacity:1}
+  .mfwrap .mf .mfviz{display:none}
+  .mfstage{display:flex;position:sticky;top:96px;height:calc(100vh - 130px);max-height:640px;align-items:center;margin-top:28px}
+  .mfstage-in{position:relative;width:100%;aspect-ratio:1;max-height:100%;background:var(--c,#FF5A36);border:2px solid var(--ink);transition:background-color .7s ease;display:grid;place-items:center;overflow:hidden}
+  .mfart{width:88%;aspect-ratio:1}
+  .mfcap{position:absolute;left:16px;bottom:14px;margin:0;background:var(--surface);border:2px solid var(--ink);padding:5px 10px;font:600 .9rem/1.2 var(--body);max-width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion:reduce){.anim .mfv *{animation:none!important}.mfstage-in{transition:none}}
+
+/* manifesto collage: shadowed boxes */
+#manifesto .mfwrap{display:block}
+#manifesto .mfgrid{display:block;column-count:1;column-gap:34px;border:0;margin-top:32px}
+@media (min-width:640px){#manifesto .mfgrid{column-count:2}}
+@media (min-width:1000px){#manifesto .mfgrid{column-count:3}}
+#manifesto .mf{display:block;break-inside:avoid;margin:0 0 38px;padding:0;min-height:0;opacity:1;background:var(--surface);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);--r:-1.2deg;transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .25s,opacity .5s}
+#manifesto .mf:nth-child(3n+2){--r:.9deg}
+#manifesto .mf:nth-child(3n){--r:-.4deg}
+#manifesto .mf:nth-child(4n+2){margin-top:14px}
+#manifesto .mf:nth-child(5n+3){background:var(--c)}
+#manifesto .mf:nth-child(5n+3) .mfviz{background:var(--surface)}
+#manifesto .mf:hover{transform:rotate(0) translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink);background:var(--surface)}
+#manifesto .mf:nth-child(5n+3):hover{background:var(--c)}
+#manifesto .mf .mfviz{display:block;max-width:none;width:100%;aspect-ratio:400/250;border:0;border-bottom:2px solid var(--ink);margin:0;background:var(--c)}
+#manifesto .mf h3{font-size:clamp(1.4rem,2.2vw,1.65rem);line-height:1.15;padding:18px 20px 0;margin:0}
+#manifesto .mf p{padding:10px 20px 0;font-size:1rem;max-width:none}
+#manifesto .mf > :last-child{padding-bottom:22px}
+#manifesto .mf .mfviz:last-child{padding-bottom:0}
+.mfjs #manifesto .mf{opacity:0;transform:translateY(34px) rotate(var(--r))}
+.mfjs #manifesto .mf.in{opacity:1;transform:rotate(var(--r))}
+.mfjs #manifesto .mf.in:hover{transform:rotate(0) translate(-3px,-3px)}
+@media (prefers-reduced-motion:reduce){.mfjs #manifesto .mf{opacity:1;transform:rotate(var(--r));transition:none}}
+
+/* booklet theme: Dec 1 booklet type and swatches (Ink, Cream, Coral, Tomato, Sun, Sky, Pink, Blue) */
+:root{--bg:#FFF4E2;--surface:#FFF4E2;--ink:#1D1B3A;--ink-soft:#2B4DE0;--rule:#1D1B3A;--civic:#2B4DE0;--btn:#2B4DE0;--blue:#2B4DE0;--coral:#FF5A36;--tomato:#FF5A36;--sun:#FFD12E;--sky:#88EEFF;--pink:#FF9BC8;--teal:#14A88A;--yellow:var(--sun);--terra:var(--coral);--sage:var(--teal)}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");font-family:var(--body)}
+h1,h2,h3,.brand,.stat .n,.card h3,.panel h3,.ftop h3,.tgrid h3,.checklist h3,.patterns h3,.person h3,.phead h3,.empty h3,.ph,.g-main,.srcbox summary{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:800;line-height:1;letter-spacing:-.04em;max-width:none}
+h1 mark{color:var(--blue)}
+h1 em{color:var(--tomato);font-weight:800}
+h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;letter-spacing:-.03em}
+.section h2,.g-main{color:var(--blue)}
+.card h3,.srcbox summary{color:var(--text)}
+.kicker{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3rem;color:var(--text-soft)}
+.subtitle{font-family:var(--body);font-weight:700;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.3;color:var(--text)}
+.lede{font-size:1.12rem}
+.brand{font-size:1.15rem;font-weight:800;letter-spacing:-.03em}
+.brand b{color:var(--blue)}
+.nav{background:var(--sun)}
+.links a{font:700 1rem var(--body);letter-spacing:0}
+.links a:hover{background:var(--ink);color:var(--sun)}
+.btn{background:var(--sun);color:var(--text);font-family:var(--body);font-weight:700}
+.btn.ghost{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn.ghost:hover,.btn:hover{background:var(--ink);color:var(--sun)}
+.stat .n{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3rem);color:var(--text)}
+.stat:nth-child(1) .n{background:var(--coral)}
+.stat:nth-child(2) .n{background:var(--sky)}
+.stat:nth-child(3) .n{background:var(--teal)}
+#manifesto .mf h3{font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.25;letter-spacing:-.02em}
+#manifesto .mf h3 span{background:none;padding:0}
+#manifesto .mf:nth-child(5n+2) h3{color:var(--blue)}
+#manifesto .mf:nth-child(5n+4) h3{color:#1D1B3A}
+#manifesto .mf,.sheet-pages a{box-shadow:8px 8px 0 var(--ink)}
+.tone-foot{--bg:#1D1B3A;--surface:#1D1B3A;--ink:#FFF4E2;--ink-soft:#1D1B3A;--rule:#2B4DE0;--civic:#88EEFF;background-image:none}
+a{color:var(--civic)}
+
+/* palette: 1D1B3A 2B4DE0 FF5A36 FFD12E 88EEFF FFF4E2 14A88A FF9BC8; text in blue, lines in navy */
+:root{--bg:#FFF4E2;--surface:#FFF4E2;--ink:#1D1B3A;--text:#1D1B3A;--text-soft:#1D1B3A;--ink-soft:#1D1B3A;--rule:color-mix(in srgb,#1D1B3A 25%,#FFF4E2);--civic:#2B4DE0;--hi:#FFD12E;--hi-ink:#1D1B3A}
+.btn,.btn:link{color:#1D1B3A}
+.btn.ghost{color:#2B4DE0;border-color:#2B4DE0}
+.btn.ghost:hover,.btn:hover{background:#1D1B3A;color:#FFD12E}
+.stat .n{color:#1D1B3A}
+.tone-hero{--bg:#FF9BC8;--surface:#FF9BC8;--rule:#1D1B3A;--text:#1D1B3A;--text-soft:#1D1B3A;--ink-soft:#1D1B3A}
+.tone-aqua{--bg:#88EEFF;--surface:#88EEFF;--rule:#1D1B3A;--text:#1D1B3A;--text-soft:#1D1B3A;--ink-soft:#1D1B3A}
+.tone-foot{--bg:#1D1B3A;--surface:#1D1B3A;--ink:#FFF4E2;--text:#FFF4E2;--text-soft:#FFF4E2;--ink-soft:#FFF4E2;--rule:#2B4DE0;--civic:#88EEFF}
+#manifesto .mf:nth-child(5n+3){--text:#1D1B3A;--text-soft:#1D1B3A}
+#manifesto .mf:nth-child(5n+3) h3{color:#1D1B3A}
+
+/* blue as accent only */
+.section h2,.g-main,h1 mark,.brand b{color:#2B4DE0}
+.kicker{color:#2B4DE0}
+a{color:#2B4DE0}
+.links a{color:#1D1B3A}
+.links a:hover{color:#FFD12E}
+.tone-foot a{color:#88EEFF}
+
+/* manifesto: interlocking tiles, after the Declaration canvas */
+#manifesto{background:#2B4DE0;background-image:none;color:#FFF4E2;border-top:0}
+#manifesto .kicker{color:#88EEFF}
+#manifesto h2{color:#FFF4E2;max-width:22ch}
+#manifesto .mx-sub{font:800 clamp(1rem,2vw,1.25rem)/1.2 'Barlow Condensed',var(--body);letter-spacing:.04em;text-transform:uppercase;color:#88EEFF;margin:6px 0 14px}
+#manifesto .sec-intro{color:#FFF4E2;max-width:62ch;font-size:1.05rem}
+.mxg{position:relative;width:100%;max-width:1160px;aspect-ratio:748/874;container-type:inline-size;margin-top:28px}
+.mxs{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mxp{fill:#FFF4E2;transition:fill .2s}
+.mxl{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.mxi{display:contents}
+.mxb{position:absolute;box-sizing:border-box;padding:1.7cqw;display:flex;flex-direction:column;gap:.6cqw;overflow:hidden}
+.mxb h3{margin:0;font:800 2.15cqw/1.05 'Barlow Condensed',var(--body);letter-spacing:.01em;text-transform:uppercase;color:#2B4DE0}
+.mxn{font-weight:800;margin-right:.8cqw;color:#FF5A36}
+.mxb p{margin:0;font:400 1.85cqw/1.25 var(--body);color:#1D1B3A;text-wrap:pretty}
+@media (max-width:640px){
+  .mxg{aspect-ratio:auto;container-type:normal}
+  .mxs{display:none}
+  .mxl{position:static;display:grid;gap:8px}
+  .mxi{display:block;background:#FFF4E2;border-radius:14px;padding:16px}
+  .mxb{position:static;width:auto!important;height:auto!important;padding:0;overflow:visible;gap:6px}
+  .mxb+.mxb{margin-top:6px}
+  .mxb h3{font-size:1.2rem}.mxn{margin-right:8px}
+  .mxb p{font-size:1rem}
+}
+
+.mxlink{margin-top:56px;display:grid;gap:24px}
+.mxlink-head{max-width:64ch}
+.mxlink h3{margin:0 0 10px;font:700 clamp(1.5rem,3vw,2.1rem)/1.1 var(--display);letter-spacing:-.025em;color:#FFF4E2}
+.mxlink-head p:last-child{margin:0;color:#FFF4E2;font-size:1.05rem}
+.mxlink-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.mxlink-grid a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:18px;border:2px solid #FFF4E2;border-radius:14px;color:#FFF4E2;text-decoration:none;transition:background .2s,color .2s}
+.mxlink-grid a:hover,.mxlink-grid a:focus-visible{background:#FFF4E2;color:#1D1B3A}
+.mxlink-grid a:hover .mxlink-r,.mxlink-grid a:focus-visible .mxlink-r{color:#2B4DE0}
+.mxlink-r{font:800 .82rem/1.2 'Barlow Condensed',var(--body);letter-spacing:.05em;text-transform:uppercase;color:#88EEFF}
+.mxlink-grid strong{font:700 1.15rem/1.2 var(--display);letter-spacing:-.02em}
+.mxlink-grid a span:last-child{font-size:.95rem;line-height:1.45}
+.mxlink-foot{margin:0;max-width:64ch;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#FFF4E2}
+
+/* tile outlines in palette colors */
+.mxs{overflow:visible}
+.mxp{stroke-width:5;stroke-linejoin:round}
+.mxp:nth-child(1){stroke:#FF5A36}
+.mxp:nth-child(2){stroke:#FFD12E}
+.mxp:nth-child(3){stroke:#88EEFF}
+.mxp:nth-child(4){stroke:#FF9BC8}
+.mxp:nth-child(5){stroke:#14A88A}
+.mxp:nth-child(6){stroke:#FF5A36}
+.mxp:nth-child(7){stroke:#FFD12E}
+.mxp:nth-child(8){stroke:#88EEFF}
+.mxp:nth-child(9){stroke:#FF9BC8}
+.mxp:nth-child(10){stroke:#14A88A}
+.mxp:nth-child(11){stroke:#FF5A36}
+.mxp:nth-child(12){stroke:#FFD12E}
+.mxp:nth-child(13){stroke:#88EEFF}
+@media (max-width:640px){.mxi{border:4px solid #FF5A36}.mxi:nth-child(1){border-color:#FF5A36}.mxi:nth-child(2){border-color:#FFD12E}.mxi:nth-child(3){border-color:#88EEFF}.mxi:nth-child(4){border-color:#FF9BC8}.mxi:nth-child(5){border-color:#14A88A}.mxi:nth-child(6){border-color:#FF5A36}.mxi:nth-child(7){border-color:#FFD12E}.mxi:nth-child(8){border-color:#88EEFF}.mxi:nth-child(9){border-color:#FF9BC8}.mxi:nth-child(10){border-color:#14A88A}.mxi:nth-child(11){border-color:#FF5A36}.mxi:nth-child(12){border-color:#FFD12E}.mxi:nth-child(13){border-color:#88EEFF}}
+
+/* tabs: one view at a time */
+.view>.section:first-child{border-top:0}
+.view{min-height:calc(100vh - 220px)}
+.links a[aria-current="page"]{background:#1D1B3A;color:#FFD12E}
+.mx-next{margin:36px 0 0;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#FFF4E2}
+.mx-next a{color:#FFD12E;font-family:var(--body);font-style:normal;font-weight:700;margin-left:6px}
+#home-tabs .ab-lead{max-width:66ch;display:grid;gap:14px;font-size:1.1rem;margin-bottom:44px}
+#home-tabs .ab-lead p{margin:0}
+#home-tabs .ab-guide{max-width:66ch;margin:-6px 0 22px;font-size:1.05rem}
+#home-tabs .ab-h{font:700 clamp(1.4rem,2.8vw,1.9rem)/1.15 var(--display);letter-spacing:-.025em;color:#1D1B3A;margin:0 0 18px}
+#home-tabs .mxlink-grid a{border:3px solid #1D1B3A;color:#1D1B3A;background:#FFF4E2;box-shadow:6px 6px 0 #1D1B3A}
+#home-tabs .mxlink-grid li:nth-child(1) a{border-color:#FF5A36}
+#home-tabs .mxlink-grid li:nth-child(2) a{border-color:#14A88A}
+#home-tabs .mxlink-grid li:nth-child(3) a{border-color:#2B4DE0}
+#home-tabs .mxlink-grid li:nth-child(4) a{border-color:#FF9BC8}
+#home-tabs .mxlink-grid a:hover,#home-tabs .mxlink-grid a:focus-visible{background:#FFD12E;color:#1D1B3A}
+#home-tabs .mxlink-r{color:#2B4DE0}
+#home-tabs .mxlink-foot{margin-top:28px;color:#1D1B3A}
+.pamph-slot{border:3px dashed #1D1B3A;border-radius:14px;min-height:220px;display:grid;place-items:center;padding:24px;text-align:center}
+.pamph-slot p{margin:0;font-family:var(--serif);font-style:italic;font-size:1.2rem}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px;margin-top:8px}
+.story{background:#FFF4E2;border:3px solid var(--sc);border-radius:14px;box-shadow:7px 7px 0 #1D1B3A;padding:24px 24px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.story-meta{margin:0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:800 .95rem/1.2 'Barlow Condensed',var(--body);letter-spacing:.05em;text-transform:uppercase;color:#2B4DE0}
+.story h3{margin:0;font:700 clamp(1.3rem,2.4vw,1.6rem)/1.15 var(--display);letter-spacing:-.025em;color:#1D1B3A}
+.story>p{margin:0;font-size:1rem;line-height:1.55}
+.story-why{border-left:5px solid var(--sc);padding:4px 0 4px 14px}
+.story-why p{margin:0}
+.story-why p+p{margin-top:4px;font-style:italic;font-family:var(--serif);font-size:1.1rem;line-height:1.4}
+.story-lab{margin:0;font:800 .85rem/1.2 'Barlow Condensed',var(--body);letter-spacing:.06em;text-transform:uppercase;color:#1D1B3A}
+.story-rights{list-style:none;margin:-4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.story-rights a{display:inline-block;padding:5px 11px;border-radius:999px;background:#2B4DE0;color:#FFF4E2;text-decoration:none;font:700 .85rem/1.2 var(--body)}
+.story-rights a:hover,.story-rights a:focus-visible{background:#1D1B3A;color:#FFD12E}
+.story-src{margin-top:auto;border-top:1px solid color-mix(in srgb,#1D1B3A 25%,#FFF4E2);padding-top:10px;font-size:.88rem}
+.story-src summary{cursor:pointer;font-weight:700;color:#1D1B3A}
+.story-src ul{margin:8px 0 0;padding-left:1.1rem;display:grid;gap:4px}
+
+/* pamphlet viewer */
+.pp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:18px}
+.pp-thumb{display:block;width:100%;padding:0;border:2px solid #1D1B3A;background:#FFF4E2;cursor:zoom-in;box-shadow:5px 5px 0 #1D1B3A;transition:transform .15s,box-shadow .15s}
+.pp-thumb:hover,.pp-thumb:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1D1B3A}
+.pp-thumb img{display:block;width:100%;height:auto}
+.pp-view{position:fixed;inset:0;z-index:100;background:rgba(29,27,58,.92);display:flex;align-items:center;justify-content:center;gap:12px;padding:16px}
+.pp-view[hidden]{display:none}
+.pp-view figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%}
+.pp-view img{max-width:min(92vw,760px);max-height:calc(100vh - 90px);width:auto;height:auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.pp-view figcaption{color:#FFF4E2;font:600 .95rem var(--body)}
+.pp-nav,.pp-x{background:#FFD12E;color:#1D1B3A;border:2px solid #1D1B3A;border-radius:999px;width:48px;height:48px;font:700 1.6rem/1 var(--body);cursor:pointer;flex:none}
+.pp-x{position:absolute;top:16px;right:16px}
+@media (max-width:640px){.pp-nav{position:absolute;bottom:16px}.pp-prev{left:16px}.pp-next{right:16px}.pp-view img{max-height:calc(100vh - 150px)}}
+.story-fig{margin:-24px -24px 4px;border-bottom:3px solid var(--sc);border-radius:11px 11px 0 0;overflow:hidden;background:#fff}
+.story-fig img{display:block;width:100%;height:240px;object-fit:contain}
+.story-fig figcaption{background:#FFF4E2;padding:6px 14px;font-size:.78rem;color:#1D1B3A;border-top:1px solid color-mix(in srgb,#1D1B3A 20%,#FFF4E2)}
+.story-fig figcaption a{color:#2B4DE0}
+
+/* pamphlet drawings across the site */
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media (min-width:960px){.hero-top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px}}
+.hero-art{margin:0}
+.hero-art img{display:block;width:100%;height:auto}
+.mxlink-art{display:block;height:84px;width:auto;max-width:100%;object-fit:contain;margin:0 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sec-head h2{margin-bottom:12px}
+.sec-art{height:110px;width:auto;margin-bottom:10px}
+.sec-art-sm{height:96px}
+@media (max-width:640px){.sec-art{height:70px}}
+.story-fig img{padding:16px 24px;box-sizing:border-box;object-fit:contain}
+.story-fig img.art-campus{padding:12px}
+.story-fig img.art-scene{padding:0;object-fit:cover}
+.hero .actions .btn{border:2px solid #1D1B3A}
+.hero .actions .btn:nth-child(1){background:#2B4DE0;color:#FFF4E2}
+.hero .actions .btn:nth-child(2){background:#FF5A36;color:#1D1B3A}
+.hero .actions .btn:nth-child(3){background:#FFD12E;color:#1D1B3A}
+.hero .actions .btn:hover,.hero .actions .btn:focus-visible{background:#1D1B3A;color:#FFD12E}
+.sec-art-icons{height:96px}
+@media (max-width:640px){.sec-art-icons{height:60px}}
+
+/* governance */
+.gov-flow{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.gov-flow li{position:relative;background:#FFF4E2;border:3px solid var(--gc);border-radius:14px;box-shadow:5px 5px 0 #1D1B3A;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center}
+.gov-flow strong{font:700 1.1rem/1.2 var(--display);letter-spacing:-.02em}
+.gov-flow li>span:last-child{grid-column:2;font-size:.95rem}
+.gov-n{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--gc);color:#1D1B3A;display:grid;place-items:center;font:800 1rem var(--body);border:2px solid #1D1B3A}
+@media (min-width:900px){
+  .gov-flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}
+  .gov-flow li+li::before{content:"";position:absolute;left:-41px;top:50%;width:30px;border-top:3px solid #1D1B3A}
+  .gov-flow li+li::after{content:"";position:absolute;left:-14px;top:50%;transform:translateY(-6px);border-left:9px solid #1D1B3A;border-top:6px solid transparent;border-bottom:6px solid transparent}
+}
+.gov-side{margin:20px 0 36px;padding:12px 16px;border-left:6px solid var(--gc);background:#FFF4E2;max-width:70ch}
+.gov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
+.gov-card{background:#FFF4E2;border:3px solid var(--gc);border-radius:14px;box-shadow:7px 7px 0 #1D1B3A;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gov-wide{grid-column:1/-1}
+.gov-card h3{margin:0;font:700 clamp(1.3rem,2.4vw,1.6rem)/1.15 var(--display);letter-spacing:-.025em;color:#1D1B3A}
+.gov-card p{margin:0}
+.gov-card ul{margin:0;padding-left:1.15rem;display:grid;gap:4px}
+.gov-tag,.gov-lab{margin:0;font:800 .9rem/1.2 'Barlow Condensed',var(--body);letter-spacing:.06em;text-transform:uppercase;color:#2B4DE0}
+.gov-lab{color:#1D1B3A;margin-top:6px}
+.gov-quote{font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.4;border-left:5px solid var(--gc);padding-left:14px;margin-top:6px}
+.seats{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;margin:8px 0 4px;max-width:760px}
+.seat{aspect-ratio:1;border:2px solid #1D1B3A;border-radius:50%}
+@media (max-width:640px){.seats{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.seat-key{list-style:none!important;padding:0!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px!important}
+.seat-key li{display:grid;grid-template-columns:18px 1fr;column-gap:10px;font-size:.92rem}
+.seat-key .sw{grid-row:span 2;width:18px;height:18px;border-radius:50%;border:2px solid #1D1B3A;margin-top:2px}
+.seat-key strong{font-weight:700}
+
+/* ---------- sub-tabs ---------- */
+.subtabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;padding-bottom:14px;border-bottom:3px solid #1D1B3A;scroll-margin-top:90px}
+.subtabs [role=tab]{font:600 1rem/1.2 var(--body);color:#1D1B3A;background:transparent;border:2px solid #1D1B3A;border-radius:999px;padding:9px 18px;cursor:pointer}
+.subtabs [role=tab]:hover{background:#FFD12E}
+.subtabs [role=tab][aria-selected=true]{background:#2B4DE0;border-color:#2B4DE0;color:#FFF4E2}
+.subtabs [role=tab]:focus-visible{outline:3px solid #FF5A36;outline-offset:2px}
+.subpanel[hidden]{display:none!important}
+.kumu{position:relative;width:100%;height:600px;border:3px solid #1D1B3A;border-radius:14px;overflow:hidden;background:#fff;box-shadow:7px 7px 0 #1D1B3A}
+.kumu iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px){.kumu{height:460px}}
+.kumu-link{margin:22px 0 0;font-size:.95rem;max-width:70ch}
+.gov-map{margin-top:44px}
+.gov-map h3{margin:0 0 8px;font:700 clamp(1.4rem,2.8vw,1.9rem)/1.15 var(--display);letter-spacing:-.025em;color:#1D1B3A}
+.gov-map>p{margin:0 0 18px;max-width:70ch}
+#tk-map .sec-intro{margin-bottom:22px}
+/* ---------- stats as circles ---------- */
+.stat:nth-child(n) .n{width:200px!important;height:200px!important;max-width:200px;border-radius:50%!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important;border:3px solid #1D1B3A!important}
+/* ---------- toolkit: one scrolling page ---------- */
+.tk-jump{position:sticky;top:68px;z-index:20;border-image:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:12px 0 14px;background:var(--bg);border-bottom:0;margin-bottom:11px}
+.tk-jump a{font:600 .95rem/1.2 var(--body);color:#1D1B3A;text-decoration:none;border:2px solid #1D1B3A;border-radius:999px;padding:7px 16px;background:#FFF4E2}
+.tk-jump a:hover{background:#FFD12E}
+.tk-jump a[aria-current=true]{background:#2B4DE0;border-color:#2B4DE0;color:#FFF4E2}
+.tk-jump::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:#1D1B3A}
+.tk-jump::before{content:"";position:absolute;z-index:-1;top:-12px;bottom:-3px;left:-100vmax;right:-100vmax;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.tk-jump{background:transparent!important}
+#toolkit .tk-sec,#home-tabs .tk-sec{margin-top:72px;padding-top:48px;border-top:4px solid #1D1B3A;scroll-margin-top:150px}
+#toolkit .tk-jump+.tk-sec,#home-tabs .tk-jump+.tk-sec{margin-top:0;border-top:0;padding-top:32px}
+#toolkit #governance .gov-flow{margin-top:26px}
+@media (max-width:640px){.tk-jump{gap:6px;padding:10px 0}.tk-jump a{font-size:.8rem;padding:5px 10px}#toolkit .tk-sec,#home-tabs .tk-sec{scroll-margin-top:200px}}
+</style>
+
+<header class="nav band">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>±AI</b>Futures</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#home">Home</a><a href="#manifesto">Manifesto</a><a href="#toolkit">Toolkit</a><a href="#forum">Forum</a><a href="#stories">Stories</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="view" id="view-home" data-view="home">
+<section class="hero band">
+  <div class="wrap">
+    <div class="hero-top">
+    <div class="hero-text">
+    <h1><mark>±AI</mark> <em>Futures</em></h1>
+    <p class="lede">A community space for people organizing around AI and the data centers that power it. Read our Declaration of Human Rights in the Age of AI, learn how a data center comes to town with our pamphlet and toolkit, see how other communities have won, and ask questions in the forum.</p>
+    <div class="actions">
+      <a class="btn" href="#manifesto">Read the manifesto</a>
+      <a class="btn" href="#guide">See the pamphlet</a>
+      <a class="btn ghost" href="#toolkit">Explore the toolkit</a>
+    </div>
+    </div>
+    <figure class="hero-art"><img src="town.png" alt="Illustration: a row of colorful houses in front of a large data center building, with power lines and a smiling sun" width="1400" height="716"></figure>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="n">20+</div>
+        <p>US data center projects canceled after local pushback in the first quarter of 2026, representing more than $41.7 billion and 3.5 gigawatts of planned demand.</p>
+        <a href="https://heatmap.news/politics/local-opposition-data-center-cancellations" target="_blank" rel="noopener noreferrer">Heatmap Pro, May 2026</a>
+      </div>
+      <div class="stat">
+        <div class="n">45</div>
+        <p>US projects worth $68 billion blocked or delayed by local opposition in the second quarter of 2026.</p>
+        <a href="https://aiweekly.co/alerts/data-center-watch-45-us-ai-data-center-projects-worth-68b-blocked-or-delayed-in" target="_blank" rel="noopener noreferrer">Data Center Watch, via AI Weekly</a>
+      </div>
+      <div class="stat">
+        <div class="n">843</div>
+        <p>Local opposition groups across 49 states, as reported from the same Data Center Watch work in September 2026.</p>
+        <a href="https://aiweekly.co/alerts/data-center-watch-45-us-ai-data-center-projects-worth-68b-blocked-or-delayed-in" target="_blank" rel="noopener noreferrer">Data Center Watch, via AI Weekly</a>
+      </div>
+    </div>
+    <p class="fine">The two trackers count differently. Compare trends within each, not totals across them.</p>
+  </div>
+</section>
+<section class="section band" id="home-tabs">
+  <div class="wrap">
+    <nav class="tk-jump" aria-label="On this page"><a href="#about">About</a><a href="#explore">Find your way around</a></nav>
+    <div class="tk-sec" id="about">
+    <h2>About this website</h2>
+    <div class="ab-lead">
+      <p>±AI Futures is a community space for people organizing around AI. We gather resources on how to approach activism around AI, and on what AI means for our bodies, our places and our rights.</p>
+      <p>The site grows out of our <a href="#manifesto">Declaration of Human Rights in the Age of AI</a>. The declaration sets out what we are owed. The rest of the site is where we work out, together, how to make it real: by learning how AI arrives in our communities, sharing what has worked, and keeping a record of the people doing this work.</p>
+    </div>
+    </div>
+    <div class="tk-sec" id="explore">
+    <h2>Find your way around and get involved</h2>
+    <p class="ab-guide">Each tab does a different job, and you can start wherever you are. Learn how the process works in the Toolkit, see how other communities have pushed back, ask a question or share what you know in the Forum, and meet the people doing this work. Each part connects back to rights in the declaration, listed at the top of each box.</p>
+      <ul class="mxlink-grid">
+        <li><a href="#toolkit"><img class="mxlink-art" src="pin.png" alt="" aria-hidden="true"><span class="mxlink-r">Right to Be Informed · Right to Be Considered</span><strong>The toolkit</strong><span>Plain-language guides, trackers and the data center info sheet, so no one has to face a hearing or a proposal without knowing how the process works.</span></a></li>
+        <li><a href="#toolkit"><img class="mxlink-art" src="folder.png" alt="" aria-hidden="true"><span class="mxlink-r">Right to Seek Remedy · Right to Refusal</span><strong>Legal and process case studies</strong><span>Examples of communities that challenged permits, zoning and pollution, showing that what is called inevitable can be contested.</span></a></li>
+        <li><a href="#forum"><img class="mxlink-art" src="houses.png" alt="" aria-hidden="true"><span class="mxlink-r">Duty to Collective Accountability · Right to Deliberation</span><strong>The forum</strong><span>A shared space to ask questions, compare notes and hold companies and officials to account in the open, at the pace a community needs.</span></a></li>
+        <li><a href="#stories"><img class="mxlink-art" src="sun.png" alt="" aria-hidden="true"><span class="mxlink-r">Right to Refusal · Right to Imagine Otherwise</span><strong>Stories</strong><span>How communities from rural Missouri to Santiago, Chile stopped or changed data center projects, and which rights they were defending.</span></a></li>
+      </ul>
+      <p class="mxlink-foot">Like the declaration itself, this site is meant to evolve. When you share a question, a resource or a story, you help write the next protections.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-manifesto" data-view="manifesto" hidden>
+<section class="section band" id="manifesto">
+  <div class="wrap">
+    <h2>Declaration of Human Rights in the Age of AI</h2>
+    <p class="mx-sub">A manifesto for the common good in the age of AI</p>
+    <p class="sec-intro">Human rights were institutionalized alongside the nuclear age as a promise of dignity for every person. Today, AI is slowly eroding them. We declare these rights to restore individual empowerment, seek remedy, and build an evolving instrument for the common good.</p>
+    <div class="mxg">
+      <svg class="mxs" viewBox="0 0 748 874" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="mxp" d="M0 14 A14 14 0 0 1 14 0 L356 0 A14 14 0 0 1 370 14 L370 104 A14 14 0 0 1 356 118 L127 118 A9 9 0 0 0 118 127 L118 230 A14 14 0 0 1 104 244 L14 244 A14 14 0 0 1 0 230 Z"/><path class="mxp" d="M378 14 A14 14 0 0 1 392 0 L608 0 A14 14 0 0 1 622 14 L622 230 A14 14 0 0 1 608 244 L518 244 A14 14 0 0 1 504 230 L504 127 A9 9 0 0 0 495 118 L392 118 A14 14 0 0 1 378 104 Z"/><path class="mxp" d="M630 14 A14 14 0 0 1 644 0 L734 0 A14 14 0 0 1 748 14 L748 482 A14 14 0 0 1 734 496 L518 496 A14 14 0 0 1 504 482 L504 392 A14 14 0 0 1 518 378 L621 378 A9 9 0 0 0 630 369 Z"/><path class="mxp" d="M126 140 A14 14 0 0 1 140 126 L482 126 A14 14 0 0 1 496 140 L496 230 A14 14 0 0 1 482 244 L140 244 A14 14 0 0 1 126 230 Z"/><path class="mxp" d="M0 266 A14 14 0 0 1 14 252 L230 252 A14 14 0 0 1 244 266 L244 356 A14 14 0 0 1 230 370 L14 370 A14 14 0 0 1 0 356 Z"/><path class="mxp" d="M252 266 A14 14 0 0 1 266 252 L608 252 A14 14 0 0 1 622 266 L622 356 A14 14 0 0 1 608 370 L266 370 A14 14 0 0 1 252 356 Z"/><path class="mxp" d="M0 392 A14 14 0 0 1 14 378 L104 378 A14 14 0 0 1 118 392 L118 860 A14 14 0 0 1 104 874 L14 874 A14 14 0 0 1 0 860 Z"/><path class="mxp" d="M126 392 A14 14 0 0 1 140 378 L482 378 A14 14 0 0 1 496 392 L496 482 A14 14 0 0 1 482 496 L140 496 A14 14 0 0 1 126 482 Z"/><path class="mxp" d="M126 518 A14 14 0 0 1 140 504 L356 504 A14 14 0 0 1 370 518 L370 608 A14 14 0 0 1 356 622 L140 622 A14 14 0 0 1 126 608 Z"/><path class="mxp" d="M378 518 A14 14 0 0 1 392 504 L608 504 A14 14 0 0 1 622 518 L622 608 A14 14 0 0 1 608 622 L505 622 A9 9 0 0 0 496 631 L496 734 A14 14 0 0 1 482 748 L266 748 A14 14 0 0 1 252 734 L252 644 A14 14 0 0 1 266 630 L369 630 A9 9 0 0 0 378 621 Z"/><path class="mxp" d="M630 518 A14 14 0 0 1 644 504 L734 504 A14 14 0 0 1 748 518 L748 734 A14 14 0 0 1 734 748 L518 748 A14 14 0 0 1 504 734 L504 644 A14 14 0 0 1 518 630 L621 630 A9 9 0 0 0 630 621 Z"/><path class="mxp" d="M126 644 A14 14 0 0 1 140 630 L230 630 A14 14 0 0 1 244 644 L244 747 A9 9 0 0 0 253 756 L482 756 A14 14 0 0 1 496 770 L496 860 A14 14 0 0 1 482 874 L140 874 A14 14 0 0 1 126 860 Z"/><path class="mxp" d="M504 770 A14 14 0 0 1 518 756 L734 756 A14 14 0 0 1 748 770 L748 860 A14 14 0 0 1 734 874 L518 874 A14 14 0 0 1 504 860 Z"/></svg>
+      <ol class="mxl">
+      <li class="mxi"><div class="mxb" style="left:0.0000%;top:0.0000%;width:49.4652%;height:13.5011%"><h3><span class="mxn">01</span>Right to the Living Environment as a Stakeholder</h3><p>Persons, governments, and companies have a duty to engage in sustainable practices and protect our collective future.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:50.5348%;top:0.0000%;width:32.6203%;height:13.5011%"><h3><span class="mxn">02</span>Right to Refusal</h3><p>We reject the rhetoric that the erosion of our known rights is inevitable.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:84.2246%;top:0.0000%;width:15.7754%;height:56.7506%"><h3><span class="mxn">03</span>Right to Refusal and Self-Determination</h3><p>We have the right to opt out of AI without fear of social, economic, or political harm. Each person has the right to determine their own ethics and relationship with AI.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:16.8449%;top:14.4165%;width:49.4652%;height:13.5011%"><h3><span class="mxn">04</span>Duty to Collective Accountability</h3><p>Corporations, governments, and private entities must report to the commons, who ultimately shape the direction of AI.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:0.0000%;top:28.8330%;width:32.6203%;height:13.5011%"><h3><span class="mxn">05</span>Right to Identity and Dignity</h3><p>We choose how AI shapes our identity and what it knows about us, rather than the other way around.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:33.6898%;top:28.8330%;width:49.4652%;height:13.5011%"><h3><span class="mxn">06</span>Responsibility of a Moratorium</h3><p>Governments, corporations, and other stakeholders must heed calls for a moratorium on AI advancement until adequate mechanisms are developed to protect humanity.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:0.0000%;top:43.2494%;width:15.7754%;height:56.7506%"><h3><span class="mxn">07</span>Right to Be Informed</h3><p>The potential and actualized threats of AI, including its infrastructure, data centers, and usage, must be published in plain language that is clear to understand.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:16.8449%;top:43.2494%;width:49.4652%;height:13.5011%"><h3><span class="mxn">08</span>Right to Seek Remedy from Harms</h3><p>We, the people, must be empowered to seek remedy from any actualized or potential threats caused by the presence of AI.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:16.8449%;top:57.6659%;width:32.6203%;height:13.5011%"><h3><span class="mxn">09</span>Right to Be Considered</h3><p>We have the right to be consulted when our spaces are to be impacted by the physical infrastructure of AI.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:50.5348%;top:57.6659%;width:32.6203%;height:13.5011%"><h3><span class="mxn">10</span>Right to Deliberation</h3></div><div class="mxb" style="left:33.6898%;top:72.0824%;width:32.6203%;height:13.5011%"><p>AI-assisted decisions affecting life or liberty require minimum time and review standards.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:84.2246%;top:57.6659%;width:15.7754%;height:13.5011%"><h3><span class="mxn">11</span>Right to Sovereignty over Data</h3></div><div class="mxb" style="left:67.3797%;top:72.0824%;width:32.6203%;height:13.5011%"><p>We hold rights over our information and the ability to live without selling or giving up our personal data.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:16.8449%;top:86.4989%;width:49.4652%;height:13.5011%"><h3><span class="mxn">12</span>Right to Evolving Protections</h3><p>This declaration is a living document. These rights continue to form as new infringements of AI emerge.</p></div></li>
+      <li class="mxi"><div class="mxb" style="left:67.3797%;top:86.4989%;width:32.6203%;height:13.5011%"><h3><span class="mxn">13</span>Right to Imagine Otherwise</h3><p>All humans and non-humans have a right to shape the direction of AI technology.</p></div></li>
+      </ol>
+    </div>
+    <p class="mx-next">How does this declaration shape what we do? <a href="#about">Read about ±AI Futures</a></p>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-toolkit" data-view="toolkit" hidden>
+<section class="section band" id="toolkit">
+  <div class="wrap">
+    <div class="sec-head"><h2>Toolkits, data and frameworks</h2><img class="sec-art sec-art-icons" src="icons.png" alt="" aria-hidden="true"></div>
+    <nav class="tk-jump" aria-label="On this page"><a href="#guide">Pamphlet</a><a href="#governance">AI Governance Model</a><a href="#tk-map">Stakeholder and resources map</a><a href="#tk-resources">Toolkits and data</a></nav>
+    <div class="guidebox tk-sec" id="guide">
+      <h3 class="g-main">When a Data Center Comes to Town</h3>
+      <p class="sec-intro">A short illustrated pamphlet for neighbors who have just heard that a data center may be built nearby. It explains in plain language how a project comes to a town like yours, what it needs in land, power and water, what it can change for the people living next door, and where residents can ask questions and have a say. It is made to be printed, brought to meetings and passed between neighbors, so that everyone affected can be informed and considered before decisions are made.</p>
+      <p class="sheet-actions"><a class="btn" href="when-a-data-center-comes-to-town.pdf" target="_blank" rel="noopener">Open the pamphlet (PDF)</a></p>
+      <ul class="pp-grid"><li><button type="button" class="pp-thumb" data-i="0"><img src="p-01.jpg" alt="Page 1. Cover: Is a data center coming to your town?" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="1"><img src="p-02.jpg" alt="Page 2. What have you heard about data centers?" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="2"><img src="p-03.jpg" alt="Page 3. What living next door could mean: noise, air pollution and higher electric bills" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="3"><img src="p-04.jpg" alt="Page 4. Powering data centers: who pays for the power" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="4"><img src="p-05.jpg" alt="Page 5. Where does the water go?" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="5"><img src="p-06.jpg" alt="Page 6. The physical footprint of AI" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="6"><img src="p-07.jpg" alt="Page 7. What is a data center? Sizes and energy use" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="7"><img src="p-08.jpg" alt="Page 8. How a data center comes to be: scouting, negotiations, planning and approval" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="8"><img src="p-09.jpg" alt="Page 9. How a data center comes to be: securing resources, construction, up and running" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="9"><img src="p-10.jpg" alt="Page 10. What's behind the fence? A slice through a data center campus" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="10"><img src="p-11.jpg" alt="Page 11. Living next door: 24/7 noise and air pollution" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="11"><img src="p-12.jpg" alt="Page 12. Bring these questions to the hearing" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="12"><img src="p-13.jpg" alt="Page 13. What has worked for other towns?" loading="lazy" width="1275" height="1650"></button></li><li><button type="button" class="pp-thumb" data-i="13"><img src="p-14.jpg" alt="Page 14. Are you already being affected by a data center?" loading="lazy" width="1275" height="1650"></button></li></ul>
+      <div class="pp-view" id="pp-view" hidden role="dialog" aria-modal="true" aria-label="Pamphlet page">
+        <button type="button" class="pp-x" aria-label="Close">×</button>
+        <button type="button" class="pp-nav pp-prev" aria-label="Previous page">‹</button>
+        <figure><img id="pp-img" src="" alt=""><figcaption id="pp-cap"></figcaption></figure>
+        <button type="button" class="pp-nav pp-next" aria-label="Next page">›</button>
+      </div>
+    </div>
+    <div class="tk-sec" id="governance">
+      <h3 class="g-main">AI Governance Model</h3>
+    <p class="sec-intro">A proposed structure for how a university such as Harvard could govern AI with the people it affects, not only the experts who build and study it. Communities hold voting power, an informed public deliberates, and AI systems can be reviewed for their human rights impacts.</p>
+
+    <ol class="gov-flow" aria-label="How the bodies connect">
+      <li style="--gc:#FF5A36"><span class="gov-n">1</span><strong>Citizen Assembly</strong><span>An informed public deliberates and issues recommendations</span></li>
+      <li style="--gc:#14A88A"><span class="gov-n">2</span><strong>AI Governance Council</strong><span>Translates recommendations into policy proposals</span></li>
+      <li style="--gc:#2B4DE0"><span class="gov-n">3</span><strong>Executive Council</strong><span>Sets priorities and approves major reports, with community votes</span></li>
+    </ol>
+    <p class="gov-side" style="--gc:#FF9BC8"><strong>Alongside them:</strong> a Human Rights Impact Review Board that organizations can ask to review their AI systems.</p>
+
+    <div class="gov-grid">
+      <article class="gov-card gov-wide" style="--gc:#2B4DE0">
+        <p class="gov-tag">Strategic leadership</p>
+        <h3>Executive Council</h3>
+        <p>The highest governance authority, with 20 members. A quarter of the seats go to community representatives, so communities have voting power rather than only being consulted.</p>
+        <div class="seats" role="img" aria-label="20 seats: 5 Harvard, 3 government, 4 civil society, 3 technical experts, 5 community"><span class="seat" style="background:#2B4DE0" title="Harvard"></span><span class="seat" style="background:#2B4DE0" title="Harvard"></span><span class="seat" style="background:#2B4DE0" title="Harvard"></span><span class="seat" style="background:#2B4DE0" title="Harvard"></span><span class="seat" style="background:#2B4DE0" title="Harvard"></span><span class="seat" style="background:#FFD12E" title="Government"></span><span class="seat" style="background:#FFD12E" title="Government"></span><span class="seat" style="background:#FFD12E" title="Government"></span><span class="seat" style="background:#FF9BC8" title="Civil society"></span><span class="seat" style="background:#FF9BC8" title="Civil society"></span><span class="seat" style="background:#FF9BC8" title="Civil society"></span><span class="seat" style="background:#FF9BC8" title="Civil society"></span><span class="seat" style="background:#88EEFF" title="Technical experts"></span><span class="seat" style="background:#88EEFF" title="Technical experts"></span><span class="seat" style="background:#88EEFF" title="Technical experts"></span><span class="seat" style="background:#FF5A36" title="Community"></span><span class="seat" style="background:#FF5A36" title="Community"></span><span class="seat" style="background:#FF5A36" title="Community"></span><span class="seat" style="background:#FF5A36" title="Community"></span><span class="seat" style="background:#FF5A36" title="Community"></span></div>
+        <ul class="seat-key"><li><span class="sw" style="background:#2B4DE0"></span><strong>Harvard (5)</strong><span>Kennedy School, Law School, Graduate School of Design, Berkman Klein Center, School of Public Health</span></li><li><span class="sw" style="background:#FFD12E"></span><strong>Government (3)</strong><span>Federal policy expert, state government representative, municipal government representative</span></li><li><span class="sw" style="background:#FF9BC8"></span><strong>Civil society (4)</strong><span>Human Rights Watch, ACLU, Amnesty International, a community-based nonprofit leader</span></li><li><span class="sw" style="background:#88EEFF"></span><strong>Technical experts (3)</strong><span>AI researchers, data scientists, technology governance specialists</span></li><li><span class="sw" style="background:#FF5A36"></span><strong>Community (5)</strong><span>Youth representative, disability advocate, labor representative, racial justice advocate, a community leader from impacted populations</span></li></ul>
+        <p class="gov-lab">Responsibilities</p>
+        <ul><li>Set strategic priorities</li><li>Approve the annual agenda</li><li>Approve major reports</li><li>Review ethical concerns</li><li>Oversee funding allocation</li></ul>
+      </article>
+
+      <article class="gov-card" style="--gc:#FF5A36">
+        <p class="gov-tag">Democratic deliberation</p>
+        <h3>Citizen Assembly on AI Governance</h3>
+        <p>The heart of public participation. Current AI governance often asks what experts think. The Assembly asks what an informed public thinks.</p>
+        <p class="gov-lab">Who takes part</p>
+        <p>50 to 75 people a year, serving one-year terms, recruited to reflect diversity in age, race, disability status, region, gender, socioeconomic position and educational background. Members might include students, teachers, public defenders, social workers, nurses, immigrant advocates, youth leaders, disability rights advocates, labor organizers and parents.</p>
+        <p class="gov-lab">How it works</p>
+        <p>Members learn through structured briefings and facilitated dialogue, with access to scholars, lawyers, community experts and industry representatives, then issue recommendations.</p>
+        <p class="gov-lab">Questions it might take up</p>
+        <ul><li>Should facial recognition be used in public spaces?</li><li>How should schools regulate AI?</li><li>What rights should workers have over workplace surveillance?</li><li>Predictive policing, AI in child welfare, hiring algorithms, government surveillance and healthcare AI</li></ul>
+      </article>
+
+      <article class="gov-card" style="--gc:#14A88A">
+        <p class="gov-tag">The bridge to power</p>
+        <h3>AI Governance Council</h3>
+        <p>Faculty, government officials, NGO leaders, legal experts, civil society organizations and community representatives. Unlike many advisory boards, community representatives have equal standing.</p>
+        <p class="gov-lab">Its role</p>
+        <ul><li>Translate community recommendations into policy proposals</li><li>Review emerging governance challenges</li><li>Produce rapid-response guidance</li><li>Create model legislation and regulatory frameworks</li></ul>
+      </article>
+
+      <article class="gov-card" style="--gc:#FF9BC8">
+        <p class="gov-tag">Accountability</p>
+        <h3>Human Rights Impact Review Board</h3>
+        <p>Organizations could voluntarily submit AI systems for review by technical experts, lawyers, community representatives and human rights scholars.</p>
+        <p class="gov-lab">What it evaluates</p>
+        <ul><li>Privacy impacts</li><li>Fairness concerns</li><li>Accessibility</li><li>Democratic implications</li><li>Human rights risks</li></ul>
+        <p class="gov-quote">Just as institutional review boards transformed research ethics, AI human rights review boards could transform AI accountability, and become a globally recognized governance model.</p>
+      </article>
+    </div>
+    <div class="gov-map">
+      <h3>Explore the structure</h3>
+      <p>An interactive map of the AI Governance Structure: each body, who sits on it and how they connect.</p>
+      <div class="kumu"><iframe src="https://embed.kumu.io/a08666be6c039980def279aa2bddac00" title="AI Governance Structure (interactive Kumu map)" loading="lazy" allowfullscreen></iframe></div>
+      <p class="kumu-link">Drag to move around, scroll to zoom, and click any item for details. If the map doesn't load, <a href="https://embed.kumu.io/a08666be6c039980def279aa2bddac00" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    </div>
+    <p class="fine">This is a working proposal and will change as it is discussed. Questions and suggestions are welcome in the <a href="#forum">forum</a>.</p>
+    </div>
+    <div class="tk-sec" id="tk-map">
+      <h3 class="g-main">Stakeholder and Resources Map</h3>
+      <p class="sec-intro">A web of the people, institutions and resources involved when AI and data centers come to a community, and how they connect. Use it to see who holds power over a decision and where to find support.</p>
+      <div class="kumu"><iframe src="https://embed.kumu.io/149707ba8ed08da9f74b372c4b8ea733" title="Stakeholder and Resources Map (interactive Kumu map)" loading="lazy" allowfullscreen></iframe></div>
+      <p class="kumu-link">Drag to move around, scroll to zoom, and click any item for details. If the map doesn't load, <a href="https://embed.kumu.io/149707ba8ed08da9f74b372c4b8ea733" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    </div>
+    <div class="tk-sec" id="tk-resources">
+      <h3 class="g-main">Toolkits and data</h3>
+    <p class="sec-intro">Start with the Commons Library hub, which collects many of the toolkits below. Then use the trackers to find what is proposed near you. Our pamphlet, <a href="#guide">When a Data Center Comes to Town</a>, is at the top of this page.</p>
+    <div class="tgrid" id="resources"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-forum" data-view="forum" hidden>
+<section class="section band" id="forum">
+  <div class="wrap">
+    <p class="kicker">Ask and answer</p>
+    <h2>Forum</h2>
+    <p class="sec-intro">Ask a question about a project near you, share local intelligence, or tell us about a campaign, including examples of AI and data sovereignty work.</p>
+    <div class="fgrid">
+      <div class="fapp" id="fapp" aria-live="polite"></div>
+      <div class="aside">
+        <div class="panel tone-hero">
+          <h3>Ground rules</h3>
+          <p>Name facilities, companies and officials in their public roles. Do not post home addresses, phone numbers or other personal details about private individuals, and do not post anything meant to harass or threaten anyone.</p>
+          <p>Posts are visible to everyone who can open this page. The site owner and editors can remove posts.</p>
+        </div>
+        <div class="panel tone-aqua">
+          <h3>Start with a question</h3>
+          <div class="starters" id="starters"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-stories" data-view="stories" hidden>
+<section class="section band first" id="stories-top">
+  <div class="wrap">
+    <h2>Communities that won</h2>
+    <p class="sec-intro">Data centers are often presented as inevitable. These four communities show otherwise. Each used a different tool, from zoning votes to the courts to a local referendum, and each was defending rights named in our <a href="#manifesto">declaration</a>.</p>
+    <div class="stories">
+      <article class="story" style="--sc:#FF5A36">
+        <figure class="story-fig"><img class="art-folder" style="background:#FF9BC8" src="folder.png" alt="Illustration: A yellow folder closed with a padlock" loading="lazy"><figcaption>Illustration from <a href="#guide">When a Data Center Comes to Town</a></figcaption></figure>
+        <p class="story-meta"><span>Peculiar, Missouri</span><span>2024</span></p>
+        <h3>A small town says no to a secret client</h3>
+        <p>In January 2024, Peculiar&#x27;s mayor announced a $1.5 billion, roughly 500-acre data center park planned by Diode Ventures for a tech company that no one would name. Officials had already rewritten the town&#x27;s light industrial zoning to allow data centers.</p><p>Neighbors organized under the banner &quot;Don&#x27;t Dump Data on Peculiar,&quot; with yard signs, a Facebook page and meetings so crowded they moved from City Hall to the Lions Club. In October 2024 the Board of Aldermen voted unanimously to take data centers back out of the zoning code, and the project was dropped.</p>
+        <div class="story-why"><p class="story-lab">Why it matters</p><p>Residents were asked to accept a project without knowing who it was for, after rules were changed with little notice. They insisted on knowing, and on being asked.</p></div>
+        <p class="story-lab">Rights at stake</p>
+        <ul class="story-rights"><li><a href="#manifesto">Right to Be Informed</a></li><li><a href="#manifesto">Right to Be Considered</a></li><li><a href="#manifesto">Right to Refusal</a></li></ul>
+        <details class="story-src"><summary>Sources</summary><ul><li><a href="https://www.kshb.com/news/local-news/peculiar-reverses-zoning-for-data-center-after-cries-from-neighbors" target="_blank" rel="noopener noreferrer">KSHB 41: Peculiar reverses zoning for data center</a></li><li><a href="https://datacenterdynamics.com/en/news/peculiar-officials-in-missouri-remove-data-centers-from-ordinance-blocking-15bn-diode-project" target="_blank" rel="noopener noreferrer">Data Center Dynamics: Peculiar blocks $1.5bn Diode project</a></li><li><a href="https://www.stlpr.org/government-politics-issues/2026-09-02/data-center-backlash-unites-missouri-towns-lawmakers-big-tech" target="_blank" rel="noopener noreferrer">St. Louis Public Radio: Data center backlash unites Missouri and Kansas towns</a></li></ul></details>
+      </article>
+      <article class="story" style="--sc:#2B4DE0">
+        <figure class="story-fig"><img class="art-scene" style="background:#FFF4E2" src="courthouse_scene.jpg" alt="Illustration: A county building with columns" loading="lazy"><figcaption>Illustration from <a href="#guide">When a Data Center Comes to Town</a></figcaption></figure>
+        <p class="story-meta"><span>Prince William County, Virginia</span><span>2023 to 2026</span></p>
+        <h3>Twelve neighbors stop the world&#x27;s largest planned data center corridor</h3>
+        <p>The Digital Gateway would have put 37 data center buildings and 14 electrical substations on about 2,100 acres beside Manassas National Battlefield Park. The county approved it in December 2023 after a hearing that ran 27 hours.</p><p>Twelve residents of the Oak Valley neighborhood sued, arguing the county had not given the public proper legal notice. A judge voided the rezoning in August 2025, and the Virginia Court of Appeals unanimously agreed in March 2026. The county dropped its defense, and on July 2, 2026 the last developer, QTS, abandoned its appeal, ending the project.</p>
+        <div class="story-why"><p class="story-lab">Why it matters</p><p>A procedural right, being properly notified before a decision, proved strong enough to stop a project of enormous size and to protect a historic landscape.</p></div>
+        <p class="story-lab">Rights at stake</p>
+        <ul class="story-rights"><li><a href="#manifesto">Right to Be Considered</a></li><li><a href="#manifesto">Right to Seek Remedy from Harms</a></li><li><a href="#manifesto">Right to the Living Environment</a></li></ul>
+        <details class="story-src"><summary>Sources</summary><ul><li><a href="https://wtop.com/prince-william-county/2025/08/judge-voids-digital-gateway-rezoning-in-prince-william-county/" target="_blank" rel="noopener noreferrer">WTOP: Judge voids Digital Gateway rezoning</a></li><li><a href="https://valawyersweekly.com/2026/04/01/virginia-court-upholds-block-prince-william-digital-gateway/" target="_blank" rel="noopener noreferrer">Virginia Lawyers Weekly: Appeals court upholds block</a></li><li><a href="https://www.battlefields.org/news/victory-manassas-prince-william-digital-gateway-project-dead-after-developer-drops-appeal" target="_blank" rel="noopener noreferrer">American Battlefield Trust: Project dead after developer drops appeal (a plaintiff&#x27;s account)</a></li><li><a href="https://technical.ly/civics/digital-gateway-data-center-battle-virginia-supreme-court/" target="_blank" rel="noopener noreferrer">Technical.ly: Lessons from the Digital Gateway fight</a></li></ul></details>
+      </article>
+      <article class="story" style="--sc:#14A88A">
+        <figure class="story-fig"><img class="art-water" style="background:#88EEFF" src="water.png" alt="Illustration: A water tower beside a smokestack releasing steam" loading="lazy"><figcaption>Illustration from <a href="#guide">When a Data Center Comes to Town</a></figcaption></figure>
+        <p class="story-meta"><span>Cerrillos, Santiago, Chile</span><span>2019 to 2024</span></p>
+        <h3>Neighbors protect their aquifer from Google</h3>
+        <p>In 2020 Google won approval for a $200 million data center in Cerrillos, a district of Santiago, during a long drought. Court filings later showed its cooling towers would need about 7.6 million liters of drinking water a day.</p><p>Residents who had never heard of a data center read the company&#x27;s filings and formed MOSACAT, the Socio-Environmental Community Movement for Land and Water. They put the project on a local referendum, where the largest share of voters opposed it, and residents and the municipality challenged the permit. In February 2024 an environmental court partially reversed it, and that September Google paused the project and said it would start over with air cooling.</p>
+        <div class="story-why"><p class="story-lab">Why it matters</p><p>People claimed a say over the water beneath their homes, and won a redesign that the original approval never required. MOSACAT co-founder Tania Rodríguez was named to TIME&#x27;s 2024 list of the most influential people in AI.</p></div>
+        <p class="story-lab">Rights at stake</p>
+        <ul class="story-rights"><li><a href="#manifesto">Right to the Living Environment</a></li><li><a href="#manifesto">Right to Be Informed</a></li><li><a href="#manifesto">Right to Imagine Otherwise</a></li></ul>
+        <details class="story-src"><summary>Sources</summary><ul><li><a href="https://www.pbs.org/newshour/world/google-to-pause-plans-for-big-data-center-in-chile-over-water-worries" target="_blank" rel="noopener noreferrer">PBS NewsHour (AP): Google to pause plans for data center in Chile</a></li><li><a href="https://datacenterdynamics.com/en/news/chile-partially-reverses-google-data-center-permit-over-water-use-concerns" target="_blank" rel="noopener noreferrer">Data Center Dynamics: Chile partially reverses Google permit</a></li><li><a href="https://partners.time.com/7012849/tania-rodriguez" target="_blank" rel="noopener noreferrer">TIME100 AI: Tania Rodríguez</a></li><li><a href="https://www.climatecasechart.com/document/municipality-of-cerrillos-google-data-center-v-evaluation-commission-of-the-metropolitan-region_7d3a" target="_blank" rel="noopener noreferrer">Climate Case Chart: Cerrillos case record</a></li></ul></details>
+      </article>
+      <article class="story" style="--sc:#FF9BC8">
+        <figure class="story-fig"><img class="art-scene" style="background:#FFD12E" src="campus_scene.jpg" alt="Illustration: A cutaway of a data center campus with power lines, generators, server halls and a cooling tower" loading="lazy"><figcaption>Illustration from <a href="#guide">When a Data Center Comes to Town</a></figcaption></figure>
+        <p class="story-meta"><span>Tucson, Arizona</span><span>2025</span></p>
+        <h3>A desert city refuses to hand over its water</h3>
+        <p>Project Blue was a 290-acre data center campus tied to Amazon that needed Tucson to annex the land and supply it with city water. The No Desert Data Center coalition formed to explain what that would mean for a city that lives on scarce water, and residents filled council meetings with signs.</p><p>On August 6, 2025 the city council voted 7 to 0 to end the city&#x27;s part in the project, to cheers from the room, and soon adopted new rules for very large water users. The developer then moved ahead on county land outside city limits, and in 2026 Tucson said the developer owed the city water it had used without authorization.</p>
+        <div class="story-why"><p class="story-lab">Why it matters</p><p>Organizing changed what a city was willing to do and wrote new protections into law. It also shows that a win at one level of government can be routed around, so the work has to follow the project.</p></div>
+        <p class="story-lab">Rights at stake</p>
+        <ul class="story-rights"><li><a href="#manifesto">Right to the Living Environment</a></li><li><a href="#manifesto">Duty to Collective Accountability</a></li><li><a href="#manifesto">Right to Refusal</a></li></ul>
+        <details class="story-src"><summary>Sources</summary><ul><li><a href="https://azluminaria.org/2025/08/06/tucson-city-council-rejects-project-blue-amid-intense-community-pressure/" target="_blank" rel="noopener noreferrer">Arizona Luminaria: Tucson City Council rejects Project Blue</a></li><li><a href="https://www.kjzz.org/fronteras-desk/2025-08-21/after-ousting-project-blue-tucson-adopts-new-city-regulations-for-large-water-users" target="_blank" rel="noopener noreferrer">KJZZ: Tucson adopts rules for large water users</a></li><li><a href="https://www.kjzz.org/the-show/2026-05-12/tucson-says-project-blue-developer-owes-the-city-water-after-revoking-permit" target="_blank" rel="noopener noreferrer">KJZZ: Tucson says Project Blue developer owes the city water</a></li></ul></details>
+      </article>
+    </div>
+    <p class="fine">Stories reflect public reporting as of December 2026. Some fights continue, and we will update these as they change.</p>
+    <div id="people-body" hidden></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="band tone-foot">
+  <div class="wrap">
+    <p>Compiled October 14, 2026 from the linked reporting, tracker pages and primary sources. Verify against the primary source before you publish or testify.</p>
+    <p>The data center guide was added October 28, 2026. It draws on news reports and industry summaries, listed under its sources and caveats.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- data ---------- */
+var RESOURCES = [
+ {h:'Organizing toolkits',items:[
+  ['How to Stop a Data Centre: Tools for Community Resistance','https://commonslibrary.org/how-to-stop-a-data-centre-tools-for-community-resistance/','Commons Social Change Library, June 2026','A hub of toolkits, videos, maps and research. Also lists the Site Fight Guide (Data Center Working Group), the No Data Centers Toolkit (Honor the Earth, Indigenous-led), How to Resist Data Centers (AlgorithmWatch, Europe), MediaJustice’s Toolkit for the Field and The People Say No, and Food & Water Watch’s guide.'],
+  ['North Star Data Center Policy Toolkit','https://datacenters.ainowinstitute.org/','AI Now Institute','Local, state and federal policy options across eleven issue areas, with example policies rated by strength.'],
+  ['Big Tech Unchecked: Hyperscale Data Centers in Wisconsin','https://www.sierraclub.org/wisconsin/blog/2025/12/new-toolkit-helps-communities-push-back-against-big-tech-data-center','Sierra Club Wisconsin and partners, December 2025','Helps residents assess a proposal, push for transparency and take part in permitting. Menomonie organizers helped develop it.'],
+  ['Sierra Club data center toolkit (PDF)','https://www.sierraclub.org/sites/default/files/2026-05/njsc-data-center-toolkit.pdf','Sierra Club, May 2026',''],
+  ['AI toolkit for resisting data centre development in Canada','https://canadians.org/analysis/ai-toolkit-resisting-data-centre-development-in-canada/','Council of Canadians','']
+ ]},
+ {h:'Trackers and data',items:[
+  ['Data Center Watch reports','https://datacenterwatch.org/report','10a Labs','Quarterly counts of projects blocked or delayed by local opposition.'],
+  ['Heatmap data center opposition reporting','https://heatmap.news/politics/local-opposition-data-center-cancellations','Heatmap Pro','Counts of cancellations after local pushback and a database of opposition fights.'],
+  ['Data Center Moratorium Tracker','https://savrn.com/data-center-moratorium-tracker','SAVRN','Moratoria, vetoes and executive actions by jurisdiction.'],
+  ['US Data Center Policy Tracker','https://dcmap.us/insights/policy/','dcmap.us','Pauses, votes and legislation.'],
+  ['Data Center Atlas','https://im3.pnnl.gov/datacenter-atlas','Pacific Northwest National Laboratory, IM3','Open US dataset of data center locations with fiber, power and water layers. Check the license before reuse.'],
+  ['Data Center Map data exports','https://www.datacentermap.com/datadump.html','Data Center Map','Location data in CSV, GeoJSON and KML. Most access is by request, and terms apply.'],
+  ['OpenStreetMap: telecom=data_center','https://wiki.openstreetmap.org/DE:Tag:telecom=data_center','OpenStreetMap wiki','The tag volunteers use to map data centers.']
+ ]},
+ {h:'Legal and process case studies',items:[
+  ['Inside SELC’s Clean Air Act case against xAI','https://techpolicy.press/inside-selcs-clean-air-case-against-xai-in-memphis','Tech Policy Press','How aerial monitoring, notice of intent to sue and permit appeals were combined.'],
+  ['Judge blocks the Prince William Digital Gateway','https://northernvirginiamag.com/news/2025/08/11/judge-blocks-prince-william-digital-gateway-data-center-project/','Northern Virginia Magazine','A public notice defect was the ground for voiding a rezoning.'],
+  ['One Wisconsin city beat back a data center','https://nextcity.org/urbanist-news/one-wisconsin-city-beat-back-a-data-center-coalition-toolkit','Next City','Menomonie’s organizing, and the coalition toolkit that grew from it.']
+ ]},
+ {h:'AI sovereignty and data rights',items:[
+  ['CARE Principles for Indigenous Data Governance','https://doi.org/10.5334/dsj-2020-043','Data Science Journal, 2020',''],
+  ['OCAP principles','https://fnigc.ca/ocap-training/','First Nations Information Governance Centre','Ownership, Control, Access and Possession.'],
+  ['Principles of Māori data sovereignty','https://www.temanararaunga.maori.nz/principles-of-maori-data-sovereignty','Māori Data Sovereignty Network',''],
+  ['How Indigenous communities are protecting data','https://www.waikato.ac.nz/assets/Uploads/Research/Research-institutes-centres-and-groups/Institutes/TKRI/Publications/Science_Kukutai2024_How_Indigenous_Communities_Protecting_Data.pdf','Kukutai, Science, 2024','Te Hiku Media, Kaitiakitanga licenses, Āhau and Te Whata.'],
+  ['Masakhane','https://www.masakhane.io/','Masakhane community','African-led work on language technology and data.']
+ ]}
+];
+
+var STARTERS = [
+ 'A data center was proposed near me. Where do I start?',
+ 'How do I request records about a proposed project?',
+ 'Are there examples of AI sovereignty campaigns outside the US?',
+ 'Does anyone have a model ordinance for water use?'
+];
+var TAGS = ['Starting a campaign','Zoning and permits','Water and power','Legal and records','AI sovereignty','Other'];
+
+/* ---------- helpers ---------- */
+var NS='http://www.w3.org/2000/svg';
+function $(s,r){return (r||document).querySelector(s)}
+function h(tag,props){
+  var e=document.createElement(tag), k, v;
+  props=props||{};
+  for(k in props){v=props[k];
+    if(k==='class')e.className=v;
+    else if(k==='text')e.textContent=v;
+    else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);
+  }
+  for(var i=2;i<arguments.length;i++){append(e,arguments[i])}
+  return e;
+}
+function append(e,c){
+  if(c==null||c===false)return;
+  if(Array.isArray(c)){c.forEach(function(x){append(e,x)});return}
+  e.appendChild(typeof c==='string'?document.createTextNode(c):c);
+}
+function sv(tag,attrs){var e=document.createElementNS(NS,tag),k;for(k in attrs||{})e.setAttribute(k,attrs[k]);return e}
+function shapeNode(kind){
+  var st='fill:var(--'+kind+')',n;
+  if(kind==='won')n=sv('circle',{r:6.5,style:st});
+  else if(kind==='pause')n=sv('rect',{x:-6,y:-6,width:12,height:12,style:st});
+  else if(kind==='fight')n=sv('polygon',{points:'0,-8 7.5,6 -7.5,6',style:st});
+  else n=sv('polygon',{points:'0,-8 7,0 0,8 -7,0',style:st});
+  n.setAttribute('class','shp');return n;
+}
+function icon(kind,size){
+  var s=sv('svg',{viewBox:'-9 -9 18 18',width:size||14,height:size||14,'aria-hidden':'true'});
+  if(kind==='community'){s.appendChild(sv('circle',{r:6,style:'fill:var(--surface);stroke:var(--ink);stroke-width:2;stroke-dasharray:3 2'}))}
+  else s.appendChild(shapeNode(kind));
+  return s;
+}
+function safeLink(v){
+  try{var u=new URL(v);return u.protocol==='https:'?u.href:null}catch(e){return null}
+}
+function srcLinks(list){
+  var box=h('div',{class:'srcs'},h('span',{text:'Sources'}));
+  list.forEach(function(s){box.appendChild(h('a',{href:s[1],target:'_blank',rel:'noopener noreferrer',text:s[0]}))});
+  return box;
+}
+function fmtDate(ms){try{return new Date(ms).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return ''}}
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- resources ---------- */
+function renderResources(){
+  var box=$('#resources');
+  RESOURCES.forEach(function(g){
+    var ul=h('ul',{class:'rl'});
+    g.items.forEach(function(it){
+      var li=h('li',null,h('a',{href:it[1],target:'_blank',rel:'noopener noreferrer',text:it[0]}),h('span',{class:'by',text:it[2]}));
+      if(it[3])li.appendChild(h('p',{text:it[3]}));
+      ul.appendChild(li);
+    });
+    box.appendChild(h('div',null,h('h3',{text:g.h}),ul));
+  });
+}
+
+/* shared state */
+var forum={state:'loading'};
+var ctx={db:null,user:null,myId:null,admin:false,canWrite:null};
+
+function errText(e){
+  var c=e&&e.code;
+  if(c==='invalid_argument')return 'You can read this space but not post in it. Ask the site owner for Contributor access.';
+  if(c==='quota_exceeded')return 'This space has reached its storage limit. Tell the site owner.';
+  if(c==='resource_exhausted')return 'Too many requests. Wait a moment and try again.';
+  return 'That did not save. Try again in a moment.';
+}
+
+/* ---------- forum ---------- */
+var F={view:'list',threads:[],loaded:false,openId:null,unsub:null,replies:[],draft:null};
+var fapp=$('#fapp');
+
+function fillNames(root){
+  var nodes=[].slice.call(root.querySelectorAll('[data-uid]'));
+  if(!nodes.length)return;
+  var ids=[];nodes.forEach(function(n){var u=n.getAttribute('data-uid');if(u&&u!=='none'&&ids.indexOf(u)<0)ids.push(u)});
+  var done=function(ps){nodes.forEach(function(n){var p=ps&&ps[n.getAttribute('data-uid')];n.textContent=((p&&p.name)||'Member')+(p&&p.isMe?' (you)':'')})};
+  if(!ctx.user||!ids.length){done({});return}
+  ctx.user.profiles(ids).then(done,function(){done({})});
+}
+function canDelete(by){return !!(ctx.db&&((by&&by===ctx.myId)||ctx.admin))}
+
+function renderForum(){
+  fapp.textContent='';
+  if(forum.state==='loading'){fapp.appendChild(h('p',{class:'muted',text:'Connecting to the forum.'}));return}
+  if(forum.state==='off'){
+    fapp.appendChild(h('div',{class:'ftop'},h('h3',{text:'Forum'})));
+    fapp.appendChild(h('p',{text:'The forum opens for signed-in people. Sign in to read and post.'}));
+    fapp.appendChild(h('p',{class:'muted',text:'If you are signed in and still see this message, the page may be open in a preview or a public link that does not carry forum access. Open it from your claude.ai account.'}));
+    return;
+  }
+  if(F.view==='new')return renderNew();
+  if(F.view==='thread')return renderThread();
+  renderList();
+}
+function writeNote(){
+  return ctx.canWrite===false?h('p',{class:'muted',text:'You can read the forum. Posting is limited to Contributors. Ask the site owner for access.'}):null;
+}
+function renderList(){
+  var top=h('div',{class:'ftop'},h('h3',{text:'Threads'}),
+    h('button',{class:'btn',type:'button',disabled:ctx.canWrite===false,onclick:function(){F.draft=null;F.view='new';renderForum()}},'New thread'));
+  fapp.appendChild(top);
+  var wn=writeNote();if(wn)fapp.appendChild(wn);
+  if(!F.loaded){fapp.appendChild(h('p',{class:'muted',text:'Loading threads.'}));return}
+  if(!F.threads.length){
+    fapp.appendChild(h('p',{text:'No threads yet. Be the first. Ask what you are facing, or share a win.'}));
+    return;
+  }
+  var ul=h('ul',{class:'threads'});
+  F.threads.forEach(function(t){
+    var li=h('li',null,h('button',{class:'trow',type:'button',onclick:function(){openThread(t.id)}},
+      h('span',{class:'tt',text:t.title||'Untitled'}),
+      h('span',{class:'meta'},h('span',{text:t.tag||'Other'}),h('span',{'data-uid':t.by||'none',text:'Member'}),h('span',{text:'Last activity '+fmtDate(t.lastAt||t.at)}))));
+    ul.appendChild(li);
+  });
+  fapp.appendChild(ul);fillNames(ul);
+}
+function renderNew(){
+  var d=F.draft||{};
+  fapp.appendChild(h('div',{class:'ftop'},h('h3',{text:'New thread'}),h('button',{class:'btn ghost small',type:'button',onclick:function(){F.view='list';renderForum()}},'Back to threads')));
+  var tagSel=h('select',{id:'th-tag'});TAGS.forEach(function(t){tagSel.appendChild(h('option',{value:t,text:t}))});
+  if(d.tag)tagSel.value=d.tag;
+  var form=h('form',{novalidate:true},
+    h('div',{class:'field'},h('label',{for:'th-tag',text:'Topic'}),tagSel),
+    h('div',{class:'field'},h('label',{for:'th-title',text:'Title'}),h('input',{type:'text',id:'th-title',maxlength:'120',value:d.title||'',autocomplete:'off'})),
+    h('div',{class:'field'},h('label',{for:'th-body',text:'Details'}),h('textarea',{id:'th-body',maxlength:'2000'}),h('div',{class:'help',text:'Up to 2,000 characters. Do not include personal details about private individuals.'})),
+    h('p',{class:'err',id:'th-err',hidden:true}),
+    h('div',{class:'row'},h('button',{class:'btn',type:'submit',id:'th-post'},'Post thread'),h('button',{class:'btn ghost',type:'button',onclick:function(){F.view='list';renderForum()}},'Cancel')));
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var title=$('#th-title').value.trim(),body=$('#th-body').value.trim(),err=$('#th-err');err.hidden=true;
+    if(!title||!body){err.textContent='Add a title and some details.';err.hidden=false;return}
+    var b=$('#th-post');b.disabled=true;var now=Date.now();
+    ctx.db.collection('threads').add({title:title.slice(0,120),body:body.slice(0,2000),tag:$('#th-tag').value,by:ctx.myId||null,at:now,lastAt:now})
+      .then(function(ref){F.view='thread';F.openId=ref.id;openThread(ref.id)})
+      .catch(function(x){err.textContent=errText(x);err.hidden=false;b.disabled=false});
+  });
+  fapp.appendChild(form);
+  var ta=$('#th-body');if(d.body)ta.value=d.body;
+  (d.title?ta:$('#th-title')).focus();
+}
+function openThread(id){
+  F.openId=id;F.view='thread';F.replies=[];
+  if(F.unsub){F.unsub();F.unsub=null}
+  renderForum();
+  try{
+    F.unsub=ctx.db.collection('threads/'+id+'/replies').orderBy('at','asc').limit(300).onSnapshot(function(s){
+      F.replies=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});paintReplies();
+    },function(){paintReplies()});
+  }catch(e){}
+}
+function closeThread(){if(F.unsub){F.unsub();F.unsub=null}F.view='list';F.openId=null;renderForum()}
+var repliesBox=null;
+function renderThread(){
+  var t=F.threads.filter(function(x){return x.id===F.openId})[0];
+  fapp.appendChild(h('div',{class:'ftop'},h('button',{class:'btn ghost small',type:'button',onclick:closeThread},'Back to threads')));
+  if(!t){fapp.appendChild(h('p',{class:'muted',text:F.loaded?'This thread is no longer available.':'Loading thread.'}));return}
+  fapp.appendChild(h('span',{class:'pill',text:t.tag||'Other'}));
+  fapp.appendChild(h('h3',{text:t.title||'Untitled',style:'margin-top:8px;overflow-wrap:anywhere'}));
+  fapp.appendChild(h('div',{class:'meta'},h('span',{'data-uid':t.by||'none',text:'Member'}),h('span',{text:fmtDate(t.at)})));
+  fapp.appendChild(h('div',{class:'body',text:t.body||''}));
+  if(canDelete(t.by)){
+    fapp.appendChild(h('button',{class:'btn ghost small',type:'button',onclick:function(){deleteThread(t)}},'Delete thread'));
+  }
+  fapp.appendChild(h('h3',{text:'Replies',style:'margin-top:20px;font-size:1.2rem'}));
+  repliesBox=h('div',{id:'replies'});fapp.appendChild(repliesBox);
+  var wn=writeNote();
+  if(wn)fapp.appendChild(wn);
+  else{
+    var f=h('form',{novalidate:true,style:'margin-top:14px'},
+      h('div',{class:'field'},h('label',{for:'rp-body',text:'Your reply'}),h('textarea',{id:'rp-body',maxlength:'1500',style:'min-height:100px'})),
+      h('p',{class:'err',id:'rp-err',hidden:true}),
+      h('button',{class:'btn',type:'submit',id:'rp-post'},'Post reply'));
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var body=$('#rp-body').value.trim(),err=$('#rp-err');err.hidden=true;
+      if(!body){err.textContent='Write a reply first.';err.hidden=false;return}
+      var b=$('#rp-post');b.disabled=true;var now=Date.now();
+      ctx.db.collection('threads/'+t.id+'/replies').add({body:body.slice(0,1500),by:ctx.myId||null,at:now})
+        .then(function(){return ctx.db.doc('threads/'+t.id).update({lastAt:now})})
+        .then(function(){$('#rp-body').value='';b.disabled=false})
+        .catch(function(x){err.textContent=errText(x);err.hidden=false;b.disabled=false});
+    });
+    fapp.appendChild(f);
+  }
+  paintReplies();fillNames(fapp);
+}
+function paintReplies(){
+  if(!repliesBox||F.view!=='thread')return;
+  repliesBox.textContent='';
+  if(!F.replies.length){repliesBox.appendChild(h('p',{class:'muted',text:'No replies yet.'}));return}
+  F.replies.forEach(function(r){
+    var row=h('div',{class:'reply'},
+      h('div',{class:'meta'},h('span',{'data-uid':r.by||'none',text:'Member'}),h('span',{text:fmtDate(r.at)})),
+      h('div',{class:'body',text:r.body||''}));
+    if(canDelete(r.by)){
+      row.appendChild(h('button',{class:'linkbtn',type:'button',onclick:function(){
+        ctx.db.doc('threads/'+F.openId+'/replies/'+r.id).delete().catch(function(){});
+      }},'Delete reply'));
+    }
+    repliesBox.appendChild(row);
+  });
+  fillNames(repliesBox);
+}
+function deleteThread(t){
+  var col=ctx.db.collection('threads/'+t.id+'/replies');
+  col.get().then(function(s){
+    return s.docs.reduce(function(p,d){return p.then(function(){return col.doc(d.id).delete()})},Promise.resolve());
+  }).then(function(){return ctx.db.doc('threads/'+t.id).delete()})
+    .then(function(){closeThread()})
+    .catch(function(){});
+}
+function renderStarters(){
+  var box=$('#starters');box.textContent='';
+  STARTERS.forEach(function(s){
+    box.appendChild(h('button',{class:'chip',type:'button',onclick:function(){
+      if(forum.state!=='ready'||ctx.canWrite===false){$('#fapp').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
+      F.draft={title:s};F.view='new';if(F.unsub){F.unsub();F.unsub=null}renderForum();$('#fapp').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    }},s));
+  });
+}
+
+/* ---------- live data ---------- */
+function initLive(){
+  var cl=window.claude;
+  if(!cl||!cl.use){forum.state='off';renderForum();return}
+  var timer=setTimeout(function(){if(forum.state==='loading'){forum.state='off';renderForum()}},15000);
+  Promise.all([cl.use('db'),cl.use('user')]).then(function(r){
+    clearTimeout(timer);
+    ctx.db=r[0];ctx.user=r[1];
+    if(!ctx.db){forum.state='off';renderForum();return}
+    var p=ctx.user?Promise.all([ctx.user.me(),ctx.user.canEdit(),ctx.user.can('data.write')]):Promise.resolve([{id:null},false,null]);
+    return p.then(function(v){
+      ctx.myId=v[0]&&v[0].id;ctx.admin=!!v[1];ctx.canWrite=v[2];
+      forum.state='ready';renderForum();
+      ctx.db.collection('threads').orderBy('lastAt','desc').limit(100).onSnapshot(function(s){
+        F.threads=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});F.loaded=true;
+        if(F.view==='list')renderForum();
+        else if(F.view==='thread'&&!F.threads.some(function(t){return t.id===F.openId}))closeThread();
+      },function(){F.loaded=true;if(F.view==='list')renderForum()});
+    });
+  }).catch(function(){clearTimeout(timer);forum.state='off';renderForum()});
+}
+
+/* ---------- people and views ---------- */
+/* A profile looks like: {id:'a-name',name:'',role:'',place:'',photo:'',tags:[],summary:'',work:'',community:'',interview:[{q:'',a:''}],links:[['Title','https://example.org']],date:'Oct 2026',reviewed:true}. Photos must be data:image URIs or uploaded asset paths. */
+var PROFILES=[];
+var openPerson=null;
+function initials(n){return String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()}
+function photoOk(src){return typeof src==='string'&&(/^data:image\//.test(src)||src.indexOf('/_blob/')===0)}
+function avatarNode(p,cls){
+  var d=h('div',{class:cls});
+  if(photoOk(p.photo))d.appendChild(h('img',{src:p.photo,alt:'Portrait of '+p.name}));
+  else d.appendChild(h('span',{text:initials(p.name),'aria-hidden':'true'}));
+  return d;
+}
+function roleLine(p){return [p.role,p.place].filter(Boolean).join(' | ')}
+function nominate(){
+  showView('forum');
+  if(forum.state==='ready'&&ctx.canWrite!==false){
+    if(F.unsub){F.unsub();F.unsub=null}
+    F.draft={title:'Suggest someone to profile',tag:'Other'};F.view='new';renderForum();
+  }
+}
+function personCard(p){
+  return h('article',{class:'person'},avatarNode(p,'ph'),
+    h('div',{class:'pb'},
+      h('h3',{text:p.name}),
+      h('div',{class:'role',text:roleLine(p)}),
+      p.summary?h('p',{text:p.summary}):null,
+      (p.tags&&p.tags.length)?h('div',{class:'tags'},p.tags.map(function(t){return h('span',{class:'tag',text:t})})):null,
+      h('button',{class:'linkbtn',type:'button',onclick:function(){openPerson=p.id;renderPeople();window.scrollTo(0,0)}},'Read profile')));
+}
+function pblock(title,text){return text?h('div',{class:'pblock'},h('h4',{text:title}),h('p',{class:'ptext',text:text})):null}
+function renderPerson(box,p){
+  var wrap=h('div',{class:'pdetail'});
+  wrap.appendChild(h('button',{class:'btn ghost small',type:'button',onclick:function(){openPerson=null;renderPeople()}},'All profiles'));
+  wrap.appendChild(h('div',{class:'phead'},avatarNode(p,'ph big'),h('div',null,
+    h('h3',{text:p.name}),h('div',{class:'role',text:roleLine(p)}),
+    (p.tags&&p.tags.length)?h('div',{class:'tags',style:'margin-top:8px'},p.tags.map(function(t){return h('span',{class:'tag',text:t})})):null)));
+  wrap.appendChild(pblock('Summary',p.summary));
+  wrap.appendChild(pblock('Their work',p.work));
+  wrap.appendChild(pblock('Their community',p.community));
+  if(p.interview&&p.interview.length){
+    var dl=h('dl',{class:'qa'});
+    p.interview.forEach(function(x){dl.appendChild(h('dt',{text:x.q}));dl.appendChild(h('dd',{text:x.a}))});
+    wrap.appendChild(h('div',{class:'pblock'},h('h4',{text:'In their words'}),dl));
+  }
+  var links=(p.links||[]).map(function(l){var u=safeLink(l[1]);return u?h('li',null,h('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:l[0]})):null}).filter(Boolean);
+  if(links.length)wrap.appendChild(h('div',{class:'pblock'},h('h4',{text:'Follow their work'}),h('ul',{class:'plinks'},links)));
+  if(p.date)wrap.appendChild(h('p',{class:'fine',text:'Interviewed '+p.date+(p.reviewed?'. Reviewed by '+p.name+' before publication.':'.')}));
+  box.appendChild(wrap);
+}
+function renderPeople(){
+  var box=$('#people-body');box.textContent='';
+  if(openPerson){
+    var p=PROFILES.filter(function(x){return x.id===openPerson})[0];
+    if(p){renderPerson(box,p);return}
+    openPerson=null;
+  }
+  if(!PROFILES.length){
+    box.appendChild(h('div',{class:'empty'},
+      h('h3',{text:'Profiles are on the way'}),
+      h('p',{text:'The first interviews will appear here. Each profile covers who the person is, the work they do and the community they do it with.'}),
+      h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:nominate},'Suggest someone to profile'))));
+    return;
+  }
+  box.appendChild(h('div',{class:'pgrid2'},PROFILES.map(personCard)));
+  box.appendChild(h('p',{style:'margin-top:20px'},h('button',{class:'btn ghost small',type:'button',onclick:nominate},'Suggest someone to profile')));
+}
+function openTab(panel,focus){
+  var list=panel.parentNode.querySelector('.subtabs');if(!list)return null;
+  [].slice.call(list.querySelectorAll('[role=tab]')).forEach(function(b){
+    var on=b.getAttribute('aria-controls')===panel.id;
+    b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+    var pn=document.getElementById(b.getAttribute('aria-controls'));if(pn)pn.hidden=!on;
+    if(on&&focus)b.focus();
+  });
+  return list;
+}
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.subtabs [role=tab]'):null;
+  if(!b)return;var pn=document.getElementById(b.getAttribute('aria-controls'));if(pn)openTab(pn);
+});
+document.addEventListener('keydown',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.subtabs [role=tab]'):null;
+  if(!b||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;
+  var tabs=[].slice.call(b.parentNode.querySelectorAll('[role=tab]'));var i=tabs.indexOf(b)+(e.key==='ArrowRight'?1:-1);
+  var nb=tabs[(i+tabs.length)%tabs.length];var pn=document.getElementById(nb.getAttribute('aria-controls'));if(pn){openTab(pn,true);e.preventDefault()}
+});
+function showView(name,targetId){
+  var views=[].slice.call(document.querySelectorAll('.view'));
+  if(!views.some(function(v){return v.getAttribute('data-view')===name}))name='home';
+  views.forEach(function(v){v.hidden=v.getAttribute('data-view')!==name});
+  [].slice.call(document.querySelectorAll('.links a')).forEach(function(a){
+    if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  var t=targetId?document.getElementById(targetId):null;
+  var sp=t&&t.closest('.subpanel');
+  if(sp){var tl=openTab(sp);if(tl){var y=tl.getBoundingClientRect().top+window.scrollY;if(y<window.innerHeight*0.6)window.scrollTo(0,0);else tl.scrollIntoView({behavior:'auto',block:'start'});try{history.replaceState(null,'','#'+name)}catch(e){}return}}
+  var first=t&&t.closest('.view')&&t.closest('.view').querySelector('section');
+  if(t&&t!==first&&t.id!==name)t.scrollIntoView({behavior:'auto',block:'start'});
+  else window.scrollTo(0,0);
+  try{history.replaceState(null,'',name==='home'?location.pathname+location.search:'#'+name)}catch(e){}
+}
+function viewFor(id){
+  if(id==='top'||!id)return 'home';
+  if(document.querySelector('.view[data-view="'+id+'"]'))return id;
+  var el=document.getElementById(id);
+  var v=el&&el.closest('.view');
+  return v?v.getAttribute('data-view'):null;
+}
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented)return;
+  var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a)return;
+  var id=a.getAttribute('href').slice(1);
+  var v=viewFor(id);
+  if(!v)return;
+  e.preventDefault();
+  showView(v,id==='top'?null:id);
+});
+function initView(){
+  var id='';try{id=(location.hash||'').slice(1)}catch(e){}
+  var v=viewFor(id)||'home';
+  showView(v,id||null);
+}
+
+/* ---------- boot ---------- */
+renderResources();renderStarters();
+renderForum();renderPeople();initView();
+setTimeout(initLive,0);
+})();
+</script>
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('#manifesto .mf'));
+  if(!rows.length)return;
+  function play(el){
+    [].slice.call(el.querySelectorAll('.d,.p')).forEach(function(n,i){n.style.animationDelay=(180+Math.min(i*30,900))+'ms'});
+    el.classList.add('anim');
+  }
+  if(!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('mfjs');
+  var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var v=e.target.querySelector('.mfviz');if(v)play(v);seen.unobserve(e.target)}})},{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+  rows.forEach(function(r){seen.observe(r)});
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('pp-view');if(!v)return;
+  var thumbs=[].slice.call(document.querySelectorAll('.pp-thumb')),img=document.getElementById('pp-img'),cap=document.getElementById('pp-cap'),i=0,last=null;
+  function show(n){i=(n+thumbs.length)%thumbs.length;var t=thumbs[i].querySelector('img');img.src=t.src;img.alt=t.alt;cap.textContent='Page '+(i+1)+' of '+thumbs.length}
+  function open(n){last=document.activeElement;show(n);v.hidden=false;document.body.style.overflow='hidden';v.querySelector('.pp-x').focus()}
+  function close(){v.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  thumbs.forEach(function(b,n){b.addEventListener('click',function(){open(n)})});
+  v.querySelector('.pp-x').addEventListener('click',close);
+  v.querySelector('.pp-prev').addEventListener('click',function(){show(i-1)});
+  v.querySelector('.pp-next').addEventListener('click',function(){show(i+1)});
+  v.addEventListener('click',function(e){if(e.target===v)close()});
+  v.addEventListener('keydown',function(e){if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1)});
+})();
+</script>
+<script>
+(function(){
+  [].slice.call(document.querySelectorAll('.tk-jump')).forEach(function(nav){
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function pick(){if(nav.closest('.view').hidden)return;var best=secs[0];secs.forEach(function(x){if(x&&x.getBoundingClientRect().top<window.innerHeight*0.4)best=x});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)best=secs[secs.length-1];
+    links.forEach(function(a){a.setAttribute('aria-current',best&&a.getAttribute('href')==='#'+best.id?'true':'false')})}
+  window.addEventListener('scroll',pick,{passive:true});window.addEventListener('resize',pick);
+  document.addEventListener('click',function(){setTimeout(pick,60)});pick();
+  });
+})();
+</script>
+
+</body></html>
